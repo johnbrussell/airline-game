@@ -576,6 +576,46 @@ RSpec.describe Airplane do
     end
   end
 
+  context "cancel_order" do
+    let(:base) { Fabricate(:market, name: "A", country: "B", country_group: "Nauru", income: 100) }
+    let(:family) { Fabricate(:aircraft_family) }
+    let(:model) { Fabricate(:aircraft_model, family: family, floor_space: Airplane::ECONOMY_SEAT_SIZE * 100, takeoff_distance: 10000, speed: 1000, max_range: 13000, price: 10000000) }
+    let(:operator) { Fabricate(:airline, cash_on_hand: 10000000, base_id: base.id) }
+    let(:subject) { Fabricate(
+      :airplane,
+      aircraft_model: model,
+      aircraft_family: family,
+      base_country_group: operator.base.country_group,
+      operator_id: operator.id,
+      owner_id: operator.id,
+      construction_date: Game.find(operator.game_id).current_date - 1.day,
+    ) }
+
+    it "does nothing when the construction date of the plane is in the past" do
+      subject.cancel_order
+
+      subject.reload
+
+      expect(subject.owner_id).to eq operator.id
+      expect(subject.operator_id).to eq operator.id
+      expect(subject.base_country_group).to eq base.country_group
+      expect(subject.errors.full_messages).to include "Construction date must be in the future to cancel an order"
+    end
+
+    it "resets the owner, operator, and country group when the construction date is in the future" do
+      subject.update(construction_date: Game.find(operator.game_id).current_date + 1.day)
+
+      subject.cancel_order
+
+      subject.reload
+
+      expect(subject.errors.empty?).to be true
+      expect(subject.owner_id).to be nil
+      expect(subject.operator_id).to be nil
+      expect(subject.base_country_group).to eq family.country_group
+    end
+  end
+
   context "conclude_lease" do
     let(:purchase_price_new) { 100000000 }
     let(:initial_cash_on_hand) { 1000000 }
@@ -2439,7 +2479,7 @@ RSpec.describe Airplane do
     end
   end
 
-  context "sell" do
+  context "abandon" do
     let(:family) { Fabricate(:aircraft_family) }
     let(:model) { Fabricate(:aircraft_model, family: family, floor_space: Airplane::ECONOMY_SEAT_SIZE * 100, takeoff_distance: 10000, speed: 1000, max_range: 13000) }
     let(:owner) { Fabricate(:airline, cash_on_hand: 1000000) }
@@ -2461,7 +2501,7 @@ RSpec.describe Airplane do
 
       subject.reload
 
-      expect(subject.sell).to be false
+      expect(subject.abandon).to be false
       expect(subject.errors.full_messages).to include "Routes cannot be flown by an aircraft for it to be removed from the fleet"
       expect(Airplane.with_operator(owner)).to include subject
       expect(subject.operator_id).to eq owner.id
@@ -2472,7 +2512,7 @@ RSpec.describe Airplane do
     it "does not sell the airplane when it has no operator" do
       subject.update(operator_id: nil)
 
-      expect(subject.sell).to be false
+      expect(subject.abandon).to be false
       expect(subject.errors.full_messages).to include "Operator cannot be empty when selling an airplane"
       expect(subject.owner_id).to eq owner.id
     end
@@ -2480,20 +2520,10 @@ RSpec.describe Airplane do
     it "does not sell the airplane when it has no owner" do
       subject.update(owner_id: nil)
 
-      expect(subject.sell).to be false
+      expect(subject.abandon).to be false
       expect(subject.errors.full_messages).to include "Owner cannot be empty when selling or scrapping an airplane"
       expect(Airplane.with_operator(owner)).to include subject
       expect(subject.operator_id).to eq owner.id
-    end
-
-    it "does not sell the airplane when it has not yet been constructed" do
-      subject.update(construction_date: Game.find(owner.game_id).current_date + 1.day)
-
-      expect(subject.sell).to be false
-      expect(subject.errors.full_messages).to include "Construction date must be in the past in order to remove it from the fleet"
-      expect(Airplane.with_operator(owner)).to include subject
-      expect(subject.operator_id).to eq owner.id
-      expect(subject.owner_id).to eq owner.id
     end
 
     it "removes the airplane from the operator's fleet, but does not change its ownership" do
@@ -2502,7 +2532,7 @@ RSpec.describe Airplane do
       expect(subject.owner_id).to eq owner.id
       expect(subject.airplane_routes.count).to eq 0
 
-      subject.sell
+      subject.abandon
 
       expect(subject.operator_id).to be nil
       expect(subject.owner_id).to eq owner.id
