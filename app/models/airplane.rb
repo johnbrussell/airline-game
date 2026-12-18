@@ -82,6 +82,14 @@ class Airplane < ApplicationRecord
   TAKEOFF_ELEVATION_MULTIPLIER = 1.15
   TURN_TIME_MINS_PER_SEAT = 1/3.5
 
+  def abandon
+    add_pre_ownership_disposition_errors
+    if operator_id.nil?
+      errors.add(:operator_id, "cannot be empty when selling an airplane")
+    end
+    errors.none? && update(operator_id: nil)
+  end
+
   def block_time(distance)
     # Note this is for one way!  Need two block times for a plane to operate one frequency on a route
     aircraft_model.flight_time_mins(distance) + turn_time_mins
@@ -110,6 +118,14 @@ class Airplane < ApplicationRecord
       takeoff_distance(airport_1.elevation, distance) <= airport_1.runway &&
       takeoff_distance(airport_2.elevation, distance) <= airport_2.runway &&
       routes_connected_with?(airport_1.iata, airport_2.iata)
+  end
+
+  def cancel_order
+    if built?
+      errors.add(:construction_date, "must be in the future to cancel an order")
+    else
+      abandon && update(owner_id: nil, base_country_group: family.country_group)
+    end
   end
 
   def conclude_lease
@@ -274,6 +290,7 @@ class Airplane < ApplicationRecord
 
   def scrap
     add_pre_ownership_disposition_errors
+    add_unbuilt_aircraft_errors
     errors.none? &&
       owner.update(cash_on_hand: owner.cash_on_hand + scrap_value) &&
       update(
@@ -282,16 +299,9 @@ class Airplane < ApplicationRecord
       )
   end
 
-  def sell
-    add_pre_ownership_disposition_errors
-    if operator_id.nil?
-      errors.add(:operator_id, "cannot be empty when selling an airplane")
-    end
-    errors.none? && update(operator_id: nil)
-  end
-
   def sell_and_lease_back(length_in_days)
     add_pre_sale_errors
+    add_unbuilt_aircraft_errors
 
     if length_in_days < MIN_LEASE_FOR_SALE_LEASEBACK
       errors.add(:lease_expiry, "must be at least #{MIN_LEASE_FOR_SALE_LEASEBACK} days to initiate sale and leaseback agreement")
@@ -345,7 +355,7 @@ class Airplane < ApplicationRecord
   private
 
     def add_pre_lease_disposition_errors
-      add_pre_ownership_change_errors
+      add_unbuilt_aircraft_errors
 
       if owner_id.present?
         errors.add(:owner_id, "cannot terminate a lease for a plane that is owned")
@@ -362,22 +372,20 @@ class Airplane < ApplicationRecord
       end
     end
 
-    def add_pre_ownership_change_errors
-      if !built?
-        errors.add(:construction_date, "must be in the past in order to remove it from the fleet")
-      end
-    end
-
     def add_pre_ownership_disposition_errors
       add_pre_sale_errors
       add_pre_operation_disposition_errors
     end
 
     def add_pre_sale_errors
-      add_pre_ownership_change_errors
-
       if owner_id.nil?
         errors.add(:owner_id, "cannot be empty when selling or scrapping an airplane")
+      end
+    end
+
+    def add_unbuilt_aircraft_errors
+      if !built?
+        errors.add(:construction_date, "must be in the past in order to remove it from the fleet")
       end
     end
 
