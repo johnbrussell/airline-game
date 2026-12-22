@@ -1,4 +1,47 @@
 Island,Exception,isValid
 Provincetown,Hyannis,TRUE
-Put in Bay,Port Clinton,TRUE
-Mackinac Island,Sault Ste Marie,TRUE
+Key West,Miami,TRUE
+Hilo,Waimea,TRUE
+Waimea,Kona,TRUE
+Kona,Hilo,TRUE
+Hilo,Kona,TRUE
+Waimea,Hilo,TRUE
+Kona,Waimea,TRUE
+Kahului,Kapalua,TRUE
+Kapalua,Kahului,TRUE
+North Eleuthera,South Eleuthera,TRUE
+South Eleuthera,North Eleuthera,TRUE
+Kingston,Ocho Rios,TRUE
+Negril,Ocho Rios,TRUE
+Montego Bay,Ocho Rios,TRUE
+Kingston,Montego Bay,TRUE
+Negril,Montego Bay,TRUE
+Ocho Rios,Montego Bay,TRUE
+Kingston,Negril,TRUE
+Ocho Rios,Negril,TRUE
+Montego Bay,Negril,TRUE
+Ocho Rios,Kingston,TRUE
+Montego Bay,Kingston,TRUE
+Negril,Kingston,TRUE
+Mayaguez,Aguadilla,TRUE
+San Juan,Aguadilla,TRUE
+Ponce,Aguadilla,TRUE
+Ceiba,Aguadilla,TRUE
+San Juan,Mayaguez,TRUE
+Ponce,Mayaguez,TRUE
+Ceiba,Mayaguez,TRUE
+Aguadilla,Mayaguez,TRUE
+Ponce,San Juan,TRUE
+Ceiba,San Juan,TRUE
+Aguadilla,San Juan,TRUE
+Mayaguez,San Juan,TRUE
+Ceiba,Ponce,TRUE
+Aguadilla,Ponce,TRUE
+Mayaguez,Ponce,TRUE
+San Juan,Ponce,TRUE
+Aguadilla,Ceiba,TRUE
+Mayaguez,Ceiba,TRUE
+San Juan,Ceiba,TRUE
+Ponce,Ceiba,TRUE
+Saint Martin,Sint Maarten,TRUE
+Sint Maarten,Saint Martin,TRUE
