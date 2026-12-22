@@ -100,6 +100,7 @@ class Airplane < ApplicationRecord
   end
 
   def buy_out_lease
+    add_unbuilt_aircraft_errors
     add_pre_lease_disposition_errors
 
     buyout_fee = errors.none? ? lease_buyout_fee : nil
@@ -123,12 +124,15 @@ class Airplane < ApplicationRecord
   def cancel_order
     if built?
       errors.add(:construction_date, "must be in the future to cancel an order")
+    elsif leased?
+      terminate_lease && update(base_country_group: family.country_group)
     else
       abandon && update(owner_id: nil, base_country_group: family.country_group)
     end
   end
 
   def conclude_lease
+    add_unbuilt_aircraft_errors
     add_pre_lease_disposition_errors
     add_pre_operation_disposition_errors
 
@@ -355,8 +359,6 @@ class Airplane < ApplicationRecord
   private
 
     def add_pre_lease_disposition_errors
-      add_unbuilt_aircraft_errors
-
       if owner_id.present?
         errors.add(:owner_id, "cannot terminate a lease for a plane that is owned")
       end
@@ -443,7 +445,7 @@ class Airplane < ApplicationRecord
     end
 
     def days_left_on_lease
-      (lease_expiry - game.current_date).to_i
+      (lease_expiry - [game.current_date, construction_date].max).to_i
     end
 
     def days_to_reconfigure(new_total_seats)
@@ -469,6 +471,10 @@ class Airplane < ApplicationRecord
 
     def lease_termination_fee
       value_component_left_on_lease
+    end
+
+    def leased?
+      owner_id.nil?
     end
 
     def maintenance_rate

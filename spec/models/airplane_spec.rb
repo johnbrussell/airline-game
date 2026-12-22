@@ -602,6 +602,26 @@ RSpec.describe Airplane do
       expect(subject.errors.full_messages).to include "Construction date must be in the future to cancel an order"
     end
 
+    it "charges a lease termination fee and resets the operator and country group when the construction date is in the future and the airplane is leased" do
+      current_date = Game.find(operator.game_id).current_date
+      lease_rate = 1000
+      operator_original_cash_on_hand = operator.cash_on_hand
+      subject.update(construction_date: current_date + 1.day, owner_id: nil, lease_expiry: current_date + 2.days, lease_rate: lease_rate)
+
+      subject.cancel_order
+
+      subject.reload
+      operator.reload
+
+      expect(subject.errors.empty?).to be true
+      expect(subject.operator_id).to be nil
+      expect(subject.base_country_group).to eq family.country_group
+      expect(subject.lease_rate).to be nil
+      expect(subject.lease_expiry).to be nil
+      expect(operator.cash_on_hand).to be < operator_original_cash_on_hand
+      expect(operator.cash_on_hand).to be > operator_original_cash_on_hand - lease_rate
+    end
+
     it "resets the owner, operator, and country group when the construction date is in the future" do
       subject.update(construction_date: Game.find(operator.game_id).current_date + 1.day)
 
@@ -2919,22 +2939,6 @@ RSpec.describe Airplane do
         construction_date: Game.find(operator.game_id).current_date - 100.days,
         end_of_useful_life: Game.find(operator.game_id).current_date + model.useful_life * AircraftModel::DAYS_PER_YEAR - 100.days,
     ) }
-
-    it "returns false if the airplane is not yet constructed" do
-      subject.update(construction_date: Game.find(operator.game_id).current_date + 1.day)
-
-      expect(subject.terminate_lease).to be false
-
-      subject.reload
-      operator.reload
-
-      expect(subject.lease_expiry).to eq initial_lease_expiry
-      expect(subject.lease_rate).to eq initial_lease_rate
-      expect(subject.operator_id).to eq operator.id
-      expect(Airplane.with_operator(operator)).to include subject
-      expect(operator.cash_on_hand).to eq initial_cash_on_hand
-      expect(subject.errors.full_messages).to include "Construction date must be in the past in order to remove it from the fleet"
-    end
 
     it "returns false if the airplane is not leased" do
       subject.update(owner_id: operator.id)
