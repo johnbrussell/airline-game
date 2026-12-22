@@ -82,14 +82,6 @@ class Airplane < ApplicationRecord
   TAKEOFF_ELEVATION_MULTIPLIER = 1.15
   TURN_TIME_MINS_PER_SEAT = 1/3.5
 
-  def abandon
-    add_pre_ownership_disposition_errors
-    if operator_id.nil?
-      errors.add(:operator_id, "cannot be empty when selling an airplane")
-    end
-    errors.none? && update(operator_id: nil)
-  end
-
   def block_time(distance)
     # Note this is for one way!  Need two block times for a plane to operate one frequency on a route
     aircraft_model.flight_time_mins(distance) + turn_time_mins
@@ -127,7 +119,7 @@ class Airplane < ApplicationRecord
     elsif leased?
       terminate_lease && update(base_country_group: family.country_group)
     else
-      abandon && update(owner_id: nil, base_country_group: family.country_group)
+      list_for_sale && update(owner_id: nil, base_country_group: family.country_group)
     end
   end
 
@@ -210,6 +202,14 @@ class Airplane < ApplicationRecord
 
   def legroom_reputation
     Math.sqrt(1 - floor_space_used.to_f / aircraft_model.floor_space)
+  end
+
+  def list_for_sale
+    add_pre_ownership_disposition_errors
+    if operator_id.nil?
+      errors.add(:operator_id, "cannot be empty when selling an airplane")
+    end
+    errors.none? && update(operator_id: nil)
   end
 
   def maintenance_cost_per_day
