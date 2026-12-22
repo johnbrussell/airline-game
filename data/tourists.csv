@@ -1,11 +1,11 @@
 Metro area,Year,Visitors,Notes
-Boston,2019,5932719,Assume 2/13 domestic visitors fly and all international visitors fly
+Boston,2020,4400000,30.8m overnight visitors
 Provincetown,2020,35000,Total guess
 Portsmouth,2020,60000,Total guess
-Los Angeles,2018,15933333,https://www.discoverlosangeles.com/sites/default/files/2019-05/2018%20QUICK%20FACTS.pdf  – assume all international visitors fly and 1/3rd of domestic ones do
+Los Angeles,2020,3273000,Old: https://www.discoverlosangeles.com/sites/default/files/2019-05/2018%20QUICK%20FACTS.pdf  – assume all international visitors fly and 1/3rd of domestic ones do (2018). Now: 49.1m annual visitors
 Hyannis,2020,315000,5.23m annual visitors to Cape Cod. Assume 90% Hyannis and 10% Provicetown
-Chicago,2013,6140000,Assume 1/5th of domestic visitors fly and all international visitors fly
-New York City,2019,20957143,https://www.baruch.cuny.edu/nycdata/tourism/visitors.htm – assume all international visitors and 1/7th of domestic visitors fly
+Chicago,2013,3787000,56.8m annual visitors
+New York City,2020,4860000,Old: https://www.baruch.cuny.edu/nycdata/tourism/visitors.htm – assume all international visitors and 1/7th of domestic visitors fly; 2019. New: 34m overnight visitors
 Majuro,2018,6761,https://pic.or.jp/ja/wp-content/uploads/2019/07/2018-Annual-Visitor-Arrivals-ReportF.pdf – seems high for Nauru so dividing by 2
 Pohnpei,2013,2238,https://www.fsmstatistics.fm/wp-content/uploads/2019/10/4-FSM-National-Tourism-Policy-Vol-1a_W-Foreword_8July.pdf
 Kosrae,2013,585,
@@ -22,9 +22,9 @@ Pohnpei,2007,2792,https://www.fsmstatistics.fm/wp-content/uploads/2019/10/4-FSM-
 Kosrae,2007,802,
 Yap,2007,4429,
 Chuuk,2007,8024,
-New York City,2013,17614286,https://www.baruch.cuny.edu/nycdata/tourism/visitors.htm – assume all international visitors and 1/7th of domestic visitors fly
-New York City,2007,14100000,https://www.baruch.cuny.edu/nycdata/tourism/visitors.htm – assume all international visitors and 1/7th of domestic visitors fly
-New York City,2000,11000000,https://www.baruch.cuny.edu/nycdata/tourism/visitors.htm – assume all international visitors and 1/7th of domestic visitors fly
+New York City,2013,4084785,Old: https://www.baruch.cuny.edu/nycdata/tourism/visitors.htm – assume all international visitors and 1/7th of domestic visitors fly. New: scale down using the old from the 2020 number
+New York City,2007,3269816,Old: https://www.baruch.cuny.edu/nycdata/tourism/visitors.htm – assume all international visitors and 1/7th of domestic visitors fly. New: scale down using the old from the 2020 number
+New York City,2000,2550920,Old: https://www.baruch.cuny.edu/nycdata/tourism/visitors.htm – assume all international visitors and 1/7th of domestic visitors fly. New: scale down using the old from the 2020 number
 Danbury,2020,6000,Total guess
 Bridgeport,2020,10000,Total guess
 Waterbury,2020,7500,Total guess
@@ -34,8 +34,8 @@ Providence,2020,200000,Total guess. 30m annual visitors to Rhode Island
 New London,2020,25000,Total guess
 Newport,2020,100000,Total guess
 Block Island,2020,10000,Total guess
-Nantucket,2020,300000,Total guess
-Martha’s Vineyard,2020,200000,Total guess
+Nantucket,2020,350000,Total guess
+Martha’s Vineyard,2020,150000,Total guess
 New Bedford,2020,93000,1.4m annual visitors
 Pittsfield,2020,167000,2.5m annual visitors
 Worcester,2020,10000,Total guess
@@ -63,7 +63,7 @@ Richmond,2020,1040000,7.3m annual overnight visitors
 Norfolk,2020,840000,5.88m annual overnight visitors
 Pyongyang,2020,10000,Total guess
 Chongjin,2020,1000,Total guess
-Havana,2020,1913500,"3.827 million annual tourists to Cuba – unsure of the split.  Assume 50% Havana, 25% Varadero, and split between others"
+Havana,2020,1913500,3.827 million annual tourists to Cuba – unsure of the split.  Assume 50% Havana and split between others
 Roanoke,2020,100000,Total guess
 Lynchburg,2020,100000,Total guess
 Charlottesville,2020,200000,Total guess
@@ -76,8 +76,8 @@ Fort Wayne,2020,613000,9.2m annual visitors
 Terre Haute,2020,5000,Total guess
 Lafayette (IN),2020,187500,2.8m annual visitors
 Indianapolis,2020,2050000,30.5m annual visitors
-Huntington,2020,5250,At least 50k annual visitors
-Lewisburg/Beckley,2020,25000,Total guess
+Huntington,2020,20000,Total guess
+Lewisburg/Beckley,2020,93000,650k overnight visitors
 Wheeling,2020,5000,Total guess
 Parkersburg,2020,48750,Total guess
 Evansville/Owensboro,2020,200000,Supposedly 3m annual visitors
@@ -100,22 +100,22 @@ Elmira,2020,27500,200kish annual overnight visitors
 Ithaca,2020,50500,750kish annual visitors
 Rochester (NY),2020,133000,2m annual total visitors
 Buffalo,2020,506000,7.6m total visitors
-Jamestown (NY),2020,1000,Total guess
-Philadelphia,2020,3801429,Assume all international visitors fly and 1/7th of domestic visitors do. https://www.visitphilly.com/wp-content/uploads/2020/09/Greater-Philadelphia-Tourism-Visitation-and-Impact-2019.pdf
+Jamestown (NY),2020,2000,Total guess
+Philadelphia,2020,2950000,43.9m annual visitors
 Atlantic City,2020,1575000,11m annual overnight visitors
-Dover,2020,1000,Total guess
+Dover,2020,2000,Total guess
 Allentown,2020,7500,Total guess
-Reading,2020,2500,Total guess
+Reading,2020,3500,Total guess
 Lancaster,2020,2500,Total guess
-Scranton,2020,20000,Total guess
+Scranton,2020,50000,Total guess
 Harrisburg,2020,25000,Total guess
 Williamsport,2020,75000,500k overnight visitors for LLWS
 State College,2020,250000,1.8m annual overnight visitors
-Altoona,2020,1000,Total guess
+Altoona,2020,3000,Total guess
 Johnstown,2020,10000,Total guess
-Bradford,2020,1000,Total guess
-DuBois,2020,1000,Total guess
-Franklin,2020,1000,Total guess
+Bradford,2020,2000,Total guess
+DuBois,2020,2000,Total guess
+Franklin,2020,2000,Total guess
 Akron,2020,150000,Total guess
 Mackinac Island,2020,25000,"Approx 1m annual tourists, mostly arriving by ferry"
 Sault Ste Marie,2020,35000,Total guess - assume many of the Mackinac Island folks fly here
@@ -153,25 +153,25 @@ Kiritimati,2015,543,
 Kiritimati,2016,512,
 Kiritimati,2017,566,
 Kiritimati,2018,682,
-Toledo,2020,106000,City claims 15.9m annual tourists! I don't believe it. Assume it's a typo; divide by 10.
+Toledo,2020,212000,City claims 15.9m annual tourists! I don't believe it. Assume it's a typo; divide by 5.
 Put in Bay,2020,15000,750000 tourists annually; assume 2% fly
 Port Clinton,2020,36000,"Assume the balance of the 1/15 Put in Bay tourists fly to Port Clinton, plus 1000 of its own right"
-Youngstown,2020,3000,Total guess
+Youngstown,2020,10000,Total guess
 Detroit,2020,1000000,15m annual tourists; assume 1/15 fly
-Lansing,2020,3000,Total guess
+Lansing,2020,6000,Total guess
 Grand Rapids,2020,10000,Total guess
-Flint,2020,2000,Total guess
+Flint,2020,5000,Total guess
 Traverse City,2020,400000,6m annual tourists; assume 1/15 fly
 Muskegon,2020,20000,Total guess
 Alpena,2020,20000,Total guess
 Iron Mountain,2020,20000,Total guess
 Ironwood,2020,20000,Total guess
 Escanaba,2020,30000,Total guess
-Houghton,2020,30000,Total guess
-Marquette,2020,60000,Total guess
+Houghton,2020,30000,400k annual visitors
+Marquette,2020,76700,1.15m annual visitors
 Beaver Island,2020,5000,Thousands of visitors each year
 Pellston/Charlevoix,2020,50000,Total guess
-Saginaw,2020,2000,Total guess
+Saginaw,2020,20000,Total guess
 Kalamazoo,2020,5000,Total guess
 St. Louis,2020,1400000,21m annual tourists
 Bloomington/Normal,2020,40000,Total guess
@@ -189,7 +189,7 @@ Fayetteville,2020,5000,Total guess
 Greensboro,2020,15000,Total guess
 Greenville,2020,2000,Total guess
 Kinston,2020,2000,Total guess
-Jacksonville (NC),2020,3000,Total guess
+Jacksonville (NC),2020,13000,Similarly coastal location as New Bern
 New Bern,2020,13000,At least 200k visitors annually
 Raleigh,2020,1800000,13m annual overnight visitors
 Wilmington,2020,500000,5m annual visitors
@@ -202,11 +202,824 @@ Florence,2020,2000,Total guess
 Columbia,2020,10000,Total guess
 Anderson (SC),2020,5000,Total guess
 Hilton Head/Savannah,2020,1200000,7m overnight visitors to Savannah and 2.5 total to Hilton Head. Assume 1/7 to Savannah fly and 1/12 to HHH
-Albany (GA),2020,2000,Total guess
-Valdosta,2020,2000,Total guess
+Albany (GA),2020,2250,Total guess
+Valdosta,2020,2250,Total guess
 Brunswick,2020,240000,Supposedly 2.4m annual visitors
 Macon,2020,10000,Total guess
 Augusta (GA),2020,400000,Supposedly 6m annual visitors
-Columbus (GA),2020,2500,Total guess
-Athens (GA),2020,5000,Total guess
+Columbus (GA),2020,5000,Total guess
+Athens (GA),2020,10000,Total guess
 Atlanta,2020,3400000,Supposedly 51m annual visitors
+Miami,2020,7825000,"20.1m annual overnight visitors in Miami and 22.4 total in Fort Lauderdale. For south Florida, assume 1/4 overnight and 1/8 total fly"
+Fort Myers,2020,825000,Apparently there were only 3.3m annual overnight visitors in 2025
+Fort Walton Beach,2020,550000,8.2m total visitors
+Gainesville,2020,200000,1.4m overnight visitors
+Jacksonville,2020,528000,3.7m overnight visitors
+Key West,2020,750000,3m overnight visitors to Monroe County
+Melbourne (FL),2020,400000,2.8m overnight visitors
+Vero Beach,2020,200000,1.4m overnight visitors
+Orlando,2020,7857000,55m overnight visitors
+Panama City (FL),2020,1130000,17m annual visitors
+Pensacola,2020,350000,2.5m annual visitors. Assume they're overnight
+Sarasota,2020,271000,1.9m annual overnight visitors
+Tampa,2020,2867000,43m annual visitors
+Palm Beach,2020,713000,10.7m annual visitors
+Tallahassee,2020,165000,2.485m annual visitors
+St. Augustine,2020,321000,2.25m overnight visitors
+Lakeland,2020,373000,5.6m visitors
+Ocala,2020,93000,1.4m visitors
+Naples (FL),2020,333000,2.5m visitors
+Birmingham,2020,595700,4.7m overnight visitors
+Dothan,2020,2000,Total guess
+Huntsville,2020,400000,2.8m overnight visitors
+Montgomery,2020,100000,1.5m annual visitors
+Mobile,2020,233000,3.5m annual visitors
+Gulf Shores,2020,500000,7.5m annual visitors
+Tuscaloosa,2020,110000,750k overnight visitors
+Muscle Shoals,2020,5000,Total guess
+Daytona Beach,2020,600000,"The visitor count methodology changed, so 2024 saw 10m visitors and 2025 saw 4.6m"
+Tunica,2020,200000,Supposedly 10m visitors per year. Seems very high. Let's say 1/50 fly
+Oxford,2020,105000,1.6m visitors per year
+Greenville (MS),2020,20000,Total guess
+Tupelo,2020,75000,Guess. Elvis's hometown
+Columbus (MS),2020,5000,Total guess
+Meridian,2020,5000,Total guess
+Jackson,2020,65000,1m annual visitors
+Hattiesburg,2020,18000,Supposedly 2.7m visitors. I think that's way too high
+Natchez,2020,50000,750k visitors annually
+Gulfport,2020,930000,6.7m overnight visitors
+Palm Springs,2020,915000,6.4m overnight visitors
+Santa Rosa,2020,667100,4.67m overnight visitors
+San Francisco,2020,3130000,49.7m annual visitors
+Arcata,2020,84000,1.25m annual visitors
+Crescent City,2020,100000,1.5m annual visitors
+Bakersfield,2020,200000,3m annual visitors
+Fresno,2020,393000,2.75m overnight visitors
+Monterey,2020,500000,7.5m annual visitors
+Redding,2020,170000,Total guess
+Sacramento,2020,1000000,15m annual visitors
+San Diego,2020,2557000,17.9m overnight visitors
+San Luis Obispo,2020,510000,7.7m annual visitors
+Santa Barbara,2020,334000,2.34m annual overnight visitors
+Stockton,2020,50000,Total guess
+Imperial,2020,2000,Total guess
+Merced,2020,10000,Total guess
+Mammoth Lakes,2020,233000,3.5m annual visitors
+Carlsbad,2020,457000,3.2m overnight visitors
+Chico,2020,35000,Total guess
+Inyokern,2020,10000,Total guess
+Modesto,2020,4000,28k overnight visitors
+Oxnard,2020,1472000,10.3ish million overnight visitors
+Palmdale,2020,64000,450k overnight visitors
+Lake Tahoe,2020,375000,Visitor counts range from 2.3million to 15 million
+Visalia,2020,10000,Total guess
+Columbia (CA),2020,25000,375k annual visitors
+Alexandria (LA),2020,45000,300k annual overnight visitors
+Baton Rouge,2020,626000,9.4m visitors
+Lafayette,2020,67000,1m annual visitors
+Lake Charles,2020,500000,Supposedly 7.5m visitors
+Monroe,2020,10000,Total guess
+New Orleans,2020,1297000,19.47m visitors
+Shreveport,2020,600000,Supposedly 4.2m overnight visitors
+Houma,2020,100000,Total guess
+Blytheville,2020,6000,Tens of thousands of overnight visitors
+Northwest Arkansas,2020,724000,"54.3m visitors to Arkansas, 1/5 go to Fayetteville area. https://www.arkansas.com/sites/default/files/2026-07/2025-FY26%20Economic%20Impact%20Report.pdf"
+El Dorado,2020,32780,"Seems high, but let's roll with it. 3% of spend on 54.3m visitors implies about 38000. 32.78k because it's close to just being able to multiply by a factor of 10"
+Harrison,2020,21500,From Arkansas report
+Hot Springs,2020,510000,3.6m annual visitors
+Jonesboro,2020,5000,Total guess
+Mountain Home,2020,21500,From Arkansas report
+Fort Smith,2020,32100,From Arkansas report
+Little Rock,2020,500000,From Arkansas report
+Texarkana,2020,20000,300k people visit the state line per year
+Pine Bluff,2020,15000,Total guess
+Chattanooga,2020,611000,4.28m overnight visitors
+Knoxville,2020,1071000,7.5m overnight visitors
+Memphis,2020,873000,13.1m visitors
+Nashville,2020,1650000,11.55m overnight visitors
+Tri Cities,2020,260000,2.1m overnight visitors for more counties than these are
+Jackson (TN),2020,7000,Total guess
+Clarksville,2020,10000,Total guess
+Union City,2020,10000,Total guess
+Bowling Green,2020,20000,Total guess
+Thomasville,2020,2000,Total guess
+Anniston,2020,107000,750k overnight visitors
+Gadsden,2020,20000,Total guess
+Blythe,2020,23000,160k overnight visitors
+Danville (IL),2020,2000,Total guess
+Galesburg,2020,2000,Total guess
+Mattoon,2020,2000,Total guess
+Mount Vernon,2020,10000,Total guess
+Mount Vernon,2020,25000,Total guess
+Kokomo,2020,20000,Total guess
+Muncie,2020,41400,Supposedly 290k overnight tourists per year
+London (KY),2020,5000,Total guess
+Hazleton,2020,5000,Total guess
+Greenwood,2020,17000,120k overnight visitors
+Glens Falls,2020,100000,Total guess
+Liberty,2020,50000,Total guess
+Benton Harbor/St. Joseph,2020,50000,1.2m short term rentals
+Jackson (MI),2020,5000,Total guess
+Marinette,2020,20000,Total guess
+Hickory,2020,35100,Total guess
+Morehead City,2020,70000,Total guess
+Mansfield,2020,5000,Total guess
+Zanesville,2020,5000,Total guess
+Danville (VA),2020,5000,Total guess
+Hot Springs (VA),2020,20000,Total guess
+Elkins,2020,86000,1.3m visitors per year. Seems high? idk
+Abilene,2020,143000,Supposedly 1m overnight visitors per year
+Amarillo,2020,200000,Supposedly nearly 2m overnight visitors per year
+Austin,2020,2010000,30.2m visitors per year
+Beaumont,2020,30000,Total guess
+Harlingen/Brownsville,2020,700000,10m annual visitors
+College Station,2020,8000,Total guess
+Corpus Christi,2020,340000,5.1m annual visitors
+Dallas/Ft. Worth,2020,1800000,27m annual visitors
+Lake Jackson,2020,2000,Total guess
+Del Rio,2020,10000,70k overnight visitors
+El Paso,2020,253000,3.8m annual visitors
+Houston,2020,3593000,"53.9m annual visitors, but 9m are to Galveston"
+Galveston,2020,600000,9m annual visitors
+Killeen,2020,2000,Total guess
+Laredo,2020,50000,"There's a festival that draws 400k, so assume 750k annual visitors"
+Longview/Tyler,2020,30000,Total guess
+Lubbock,2020,467000,Supposedly 7m visitors per year
+McAllen,2020,200000,Supposedly 1.7m hotel guests
+Midland,2020,160000,2.4m visitors
+San Angelo,2020,2000,Total guess
+San Antonio,2020,2600000,39m annual visitors
+Waco,2020,200000,3m annual visitors
+Wichita Falls,2020,4000,Total guess
+Victoria (TX),2020,2000,Total guess
+Nacogdoches,2020,5000,Total guess
+Paris (TX),2020,2000,Total guess
+Brownwood,2020,4000,Total guess
+Tulsa,2020,665000,10m annual visitors
+Enid,2020,2000,Total guess
+Oklahoma City,2020,1200000,8.4m overnight visitors
+Lawton,2020,133000,2m annual visitors
+Stillwater,2020,45000,680k annual visitors (OSU)
+McAlester,2020,6000,Total guess
+Ponca City,2020,2000,Total guess
+Springfield (MO),2020,800000,12m visitors per year
+Columbia (MO),2020,169000,1.18m overnight visitors
+Fort Leonard Wood,2020,13000,200k visitors per year
+Joplin,2020,73000,Supposedly 1.1m visitors per year
+Kansas City,2020,1925000,13.48m annual overnight visitors
+Cape Girardeau,2020,27000,400000 annual visitors
+Kirksville,2020,33000,500000 annual visitors (there's a state park or something)
+St. Joseph,2020,35000,Total guess
+Lawrence,2020,10000,Total guess
+Topeka,2020,25000,Total guess
+Dodge City,2020,53500,803k annual visitors
+Garden City,2020,20000,Total guess
+Goodland,2020,2000,Total guess
+Great Bend,2020,2000,Total guess
+Hays,2020,2000,Total guess
+Hutchinson,2020,3000,Total guess
+Independence,2020,5000,Total guess
+Liberal,2020,2500,Total guess
+Manhattan,2020,40000,Total guess
+Salina,2020,3000,Total guess
+Wichita,2020,450000,7m annual visitors
+Appleton/Green Bay,2020,847000,12.7m ish annual visitors
+Eau Claire,2020,10000,Total guess
+La Crosse,2020,20000,Total guess
+Madison,2020,613000,9.2m annual visitors
+Milwaukee,2020,1473000,22.1m annual visitors
+Wausau,2020,170000,1.2m annual visitors
+Rhinelander,2020,44000,Supposedly 660k annual visitors
+Janesville,2020,50000,Total guess
+Manitowoc,2020,50000,Total guess
+Racine,2020,150000,Total guess
+Cedar Rapids,2020,500000,Guess
+Des Moines,2020,910000,13.7m annual visitors
+Dubuque,2020,130000,Supposedly 2m annual visitors
+Sioux City,2020,25000,Total guess
+Waterloo,2020,30000,200k overnight visitors
+Burlington (IA),2020,75000,Guess. If Dubuque is so high maybe this should be high too.
+Fort Dodge,2020,5000,Total guess
+Mason City,2020,10000,Total guess
+Ottumwa,2020,2000,Total guess
+Clinton,2020,10000,Total guess
+Bemidji,2020,10000,Total guess
+Brainerd,2020,7500,Total guess
+Duluth,2020,330000,2.3m annual overnight visitors
+Hibbing,2020,6000,Total guess
+Minneapolis/St. Paul,2020,2220000,33.3m annual visitors
+Rochester (MN),2020,75000,More than 1m annual visitors
+St. Cloud,2020,50000,Total guess
+International Falls,2020,25000,Guess. Voyageurs NP is nearby
+Thief River Falls,2020,2000,Total guess
+Fairmont,2020,8000,Total guess
+Mankato,2020,12000,Total guess
+Winona,2020,10000,Total guess
+Worthington,2020,8000,Total guess
+Bismarck,2020,50000,Total guess
+Dickinson,2020,40000,560000 annual visitors to national park south unit
+Fargo,2020,40000,Total guess
+Grand Forks,2020,25000,Total guess
+Minot,2020,10000,Total guess
+Jamestown (ND),2020,2000,Total guess
+Devil's Lake,2020,20000,Total guess
+Williston,2020,20000,240000 annual visitors to the national park north unit
+Aberdeen,2020,2000,Total guess
+Pierre,2020,200000,"3m annual visitors, apparently"
+Rapid City,2020,980000,14.7m annual visitors
+Sioux Falls,2020,225000,3.4m annual visitors
+Huron,2020,4000,Total guess
+Watertown (SD),2020,10000,Total guess
+Brookings,2020,2000,Total guess
+Mitchell,2020,5000,Total guess
+Yankton,2020,20000,Total guess
+Grand Island,2020,15000,Total guess
+Kearney,2020,14000,Total guess
+Lincoln,2020,680000,10.2m visitors
+North Platte,2020,13000,Total guess
+Omaha,2020,943000,6.6m overnight visitors
+Scottsbluff,2020,15000,200k annual visitors
+Alliance,2020,5000,Total guess
+Chadron,2020,10000,Total guess
+McCook,2020,4000,Total guess
+Columbus (NE),2020,4000,Total guess
+Norfolk (NE),2020,3000,Total guess
+Sidney (NE),2020,3000,Total guess
+Albuquerque,2020,850000,6m overnight visitors
+Hobbs,2020,10000,Total guess
+Roswell,2020,5000,Total guess
+Santa Fe,2020,285000,2m overnight visitors
+Carlsbad (NM),2020,27000,400k annual visitors to the park
+Clovis,2020,2500,Total guess
+Silver City,2020,6000,Total guess
+Alamogordo,2020,54000,800k visit the park annually
+Las Cruces,2020,10000,Tens of thousands of overnight visitors
+Taos,2020,92000,635k overnight visitors
+Angel Fire,2020,14000,Big ski area supposedly brings in one hundred thousand
+Farmington,2020,15000,Total guess
+Gallup,2020,4000,Total guess
+Denver,2020,2900000,20.1m overnight visitors
+Alamosa,2020,29000,435k annual visitors to the park
+Aspen,2020,140000,2.1m annual visitors
+Colorado Springs,2020,1600000,1.2m overnight visitors
+Durango,2020,87000,1.3m annual visitors
+Eagle/Vail,2020,185000,2.75m annual visitors
+Grand Junction,2020,34000,500k visitors to a specific place nearby (CO national monument)
+Gunnison,2020,45000,670k annual visitors
+Hayden,2020,75000,Total guess
+Montrose,2020,55000,Total guess
+Cortez,2020,140000,2.1m annual visitors
+Fort Collins,2020,70000,1m annual visitors
+Pueblo,2020,310496,4657443 annual visitors
+Telluride,2020,57000,450k annual overnight visitors
+Lamar,2020,5000,Total guess
+Casper,2020,119000,830k overnight visitors
+Cheyenne,2020,400000,2.8m overnight visitors
+Cody,2020,50000,500kish visitors
+Gillette,2020,2000,Total guess
+Jackson Hole,2020,475000,3.1m overnight visitors
+Laramie,2020,105000,735k overnight visitors
+Riverton,2020,34500,518k visitors
+Rock Springs,2020,36000,541k visitors
+Sheridan,2020,66000,450k overnight visitors
+Worland,2020,22500,Total guess
+Billings,2020,175000,2.6m visitors annually
+Bozeman,2020,265000,4m annual visitors
+Butte,2020,240000,Supposedly 3.6m visitors
+Great Falls,2020,143000,1m annual overnight visitors
+Helena,2020,45800,678k annual visitors
+Kalispell,2020,135000,2m annual visitors
+Missoula,2020,85800,1287000 annual visitors
+West Yellowstone,2020,270000,4m annual visitors
+Glasgow (MT),2020,5000,Total guess
+Havre,2020,5000,Total guess
+Sidney (MT),2020,5000,Total guess
+Wolf Point,2020,5000,Total guess
+Glendive,2020,6000,Total guess
+Lewistown,2020,4000,Total guess
+Miles City,2020,5000,Total guess
+Idaho Falls,2020,102000,2.3m annual visitors to Idaho Falls/Pocatello
+Boise,2020,213000,1.49m overnight visitors
+Sun Valley,2020,50000,Total guess
+Pocatello,2020,51000,2.3m annual visitors to Idaho Falls/Pocatello
+Twin Falls,2020,10000,Total guess
+Salmon,2020,20000,Total guess
+McCall,2020,14000,Total guess
+Lewiston/Pullman,2020,90000,630k overnight visitors
+Port Angeles,2020,91000,1.37m annual visitors
+Bellingham,2020,117000,1.46m annual visitors; extra travelers for cross-border flights
+Orcas Island,2020,16747,800k annual visitors to San Juan County
+Seattle,2020,3300000,23m annual overnight visitors
+Olympia,2020,200000,1.4m overnight visitors
+Friday Harbor,2020,26773,800k annual visitors to San Juan County
+Pasco,2020,263000,3.2m annual visitors
+Spokane,2020,720000,10.8m annual visitors
+Walla Walla,2020,50000,750k annual visitors
+Wenatchee,2020,371000,2.6m overnight visitors
+Yakima,2020,167000,2.5m annual visitors
+Moses Lake,2020,15000,Total guess
+Lopez Island,2020,9813,800k annual visitors to San Juan County
+Anacortes,2020,100000,3.2m annual visitors to Skagit County. Assume Island County is lower
+Albany (OR),2020,103000,720k overnight visitors
+Astoria,2020,70000,483k overnight visitors
+Bend,2020,293000,2m annual overnight visitors
+Eugene,2020,500000,3.5m overnight visitors
+Klamath Falls,2020,60000,800k visitors to Crater Lake
+Medford,2020,291000,Supposedly 2m overnight visitors
+North Bend,2020,57000,760k visitors per year
+Pendleton,2020,10000,150k visitors per year
+Portland (OR),2020,1786000,12.5m overnight visitors
+Salem,2020,175000,1.225m overnight visitors
+Las Vegas,2020,6425000,"38.5m annual visitors; supposedly 46% fly but that's acharacteristic with the rest of the game data, so let's say 1/6"
+Reno,2020,280000,4.2m annual visitors
+Elko,2020,9000,Supposedly 1.4m overnight visitors; I don't buy it
+Ely,2020,11000,160k national park visitors
+Wendover,2020,43000,Supposedly 1.3m annual visitors; I don't buy it; divide by 2
+Salt Lake City,2020,1600000,24m annual visitors
+Cedar City,2020,270000,4m annual visitors
+Vernal,2020,25000,326k annual visitors to a nearby national monument
+Moab,2020,345000,2.4m annual overnight visitors
+St. George,2020,585000,4m annual overnight visitors
+Phoenix,2020,5860000,41m annual overnight visitors
+Page,2020,200000,3m annual visitors
+Laughlin/Bullhead City,2020,133000,2m annual visitors
+Flagstaff,2020,335000,5m annual visitors
+Prescott,2020,108000,1.6m annual visitors
+Tucson,2020,413000,Seems low. 6.2m annual visitors
+Yuma,2020,15000,Hundreds of thousands of visitors
+Show Low,2020,34000,Estimate 500k annual visitors (near Petrified Forest NP)
+Kingman,2020,2000,Total guess
+Lake Havasu City,2020,107000,1.6m annual visitors
+Safford,2020,18000,Total guess
+Grand Canyon,2020,327000,4.9m annual visitors
+Winslow,2020,10000,More than 100k annual visitors
+Sedona,2020,368000,3.2m annual visitors and 80% stay overnight
+Bisbee/Douglas,2020,20000,Total guess
+Honolulu,2020,5800000,5.8m visitors
+Hilo,2020,581896,600k air visitors
+Kahului,2020,2500000,2.5m visitors
+Kona,2020,1158104,1.75m total big island visitors
+Molokai,2020,29844,Very specific data
+Lanai,2020,43945,Very specific data
+Lihue,2020,1380000,1.38m annual visitors
+Waimea,2020,10000,Total guess
+Hana,2020,11500,Supposedly only 23k annual overnight visitors. Assume half fly
+Kalaupapa,2020,8500,"100 per day limit, but assume it doesn't fill up and not everyone flies"
+Kapalua,2020,500000,500k fewer visitors now than before the fire
+Anchorage,2020,1250000,1.34m out of state tourists per year
+Bethel,2020,2000,2000 annual visitors
+Cordova,2020,9000,10k annual visitors; most fly
+Prudhoe Bay/Deadhorse,2020,15000,8k visitors; 3k drive. 10k bonus tourists for transient workers working there
+Dillingham,2020,2500,Total guess
+Fairbanks,2020,192000,"11% of air visitors go to Fairbanks, 72% to Anchorage, 7% to Juneau"
+Gustavus,2020,30000,"Many more, but they are on cruise ships"
+Homer,2020,5000,Total guess
+Juneau,2020,125000,"11% of air visitors go to Fairbanks, 72% to Anchorage, 7% to Juneau"
+Kenai,2020,5000,Total guess
+Ketchikan,2020,89000,89k air tourists; most tourists are cruise passengers
+King Salmon,2020,38000,38000 annual visitors
+Klawock,2020,3000,Total guess
+Kodiak,2020,60000,60k annual air visitors
+Kotzebue,2020,2000,Total guess
+Nome,2020,8000,8k annual visitors
+Petersburg,2020,9350,17% of 55000 visitors fly
+Sitka,2020,114780,84% of 602600 visitors take cruise ships
+Unalaska,2020,2000,Total guess
+Utqiagvik,2020,7000,Total guess
+Wrangell,2020,2000,Total guess
+Yakutat,2020,5000,Total guess
+Aniak,2020,100,Total guess
+Cold Bay,2020,1000,Total guess
+Fort Yukon,2020,500,Total guess
+Haines,2020,5000,At least 5k tourists by air
+Skagway,2020,5000,At least 5k tourists by air
+St. Mary's,2020,1000,Total guess
+Valdez,2020,10000,3% of 65k fly. I think that's primarily due to lack of flights.
+Adak,2020,1000,Total guess
+Kaktovik,2020,1000,Total guess
+Nuiqsut,2020,200,Total guess
+Sand Point,2020,100,Total guess
+St. Paul Island,2020,500,Total guess
+Wainwright,2020,100,Total guess
+St. George Island,2020,200,Total guess
+Savoonga,2020,500,Total guess
+Grise Fiord,2021,500,Total guess
+Iqaluit,2021,12000,9k summer tourists
+Rankin Inlet,2021,500,Total guess
+Arviat,2021,500,Total guess
+Baker Lake,2021,500,Total guess
+Igloolik,2021,1000,Total guess
+Resolute,2021,500,Total guess
+Pond Inlet,2021,1000,Total guess
+Cambridge Bay,2021,1500,Total guess
+Yellowknife,2021,25000,Total guess
+Inuvik,2021,2500,Total guess
+Hay River,2021,2000,Total guess
+Fort Smith (NT),2021,2000,Total guess
+Fort Simpson,2021,2000,Total guess
+Whitehorse,2021,55637,"13% of 450.5k annual visitors arrive by air; say 94% fly to Whitehorse, 5% to Dawson, and 1% to Old Crow"
+Dawson,2021,2928,"13% of 450.5k annual visitors arrive by air; say 94% fly to Whitehorse, 5% to Dawson, and 1% to Old Crow"
+Old Crow,2021,586,"13% of 450.5k annual visitors arrive by air; say 94% fly to Whitehorse, 5% to Dawson, and 1% to Old Crow"
+Vancouver,2020,1900000,11.4m overnight visitors. Assume 1/6 fly
+Anahim Lake,2020,2000,Total guess
+Bella Bella,2020,2500,Total guess
+Bella Coola,2020,2000,Total guess
+Comox,2020,250000,Total guess
+Castlegar,2020,20000,Total guess
+Cranbrook,2020,40000,Total guess
+Dease Lake,2020,2000,Total guess
+Fort Nelson,2020,21000,320k annual visitors
+Fort St. John,2020,20000,300k annual visitors
+Kamloops,2020,140000,2m annual visitors
+Kelowna,2020,364000,700k annual visitors to Penticton; 2.2m overnight to Kelowna
+Masset,2020,20000,32k tourists to the island; reduce for ferries and such and split with Sandspit. Vast majority in Masset.
+Nanaimo,2020,200000,Total guess
+Port Hardy,2020,5000,Guess; the visitor center sees 14k visitors per year
+Powell River,2020,20000,Total guess
+Prince George,2020,100000,900k overnight visitors to the region; split with Quesnel
+Prince Rupert,2020,20000,"Guess; 22k visitors to the visitor center, but there are a lot of cruises"
+Quesnel,2020,50000,900k overnight visitors to the region; split with Prince George
+Sandspit,2020,5000,32k tourists to the island; reduce for ferries and such and split with Masset. Vast majority in Masset.
+Smithers,2020,10000,Total guess
+Terrace,2020,15000,"5k travelers from abroad (assume all fly), 5000 travelers from BC (assume 1/4 fly), then there's the rest of Canada"
+Victoria,2020,700000,3.5m overnight visitors; assusme 1/5 fly
+High Level,2020,2000,Total guess
+Lethbridge,2020,5000,Total guess
+Lloydminster,2020,3000,Total guess
+Medicine Hat,2020,3500,Total guess
+Edmonton,2020,500000,7m total visitors per year
+Peace River,2020,5000,Total guess
+Red Deer,2020,10000,Total guess
+Calgary,2020,750000,10.5m total visitors per year
+Fort Chipewyan,2020,1000,Total guess
+Fort McMurray,2020,2500,Total guess
+Grande Prairie,2020,15000,Total guess
+Buffalo Narrows,2020,3000,Total guess
+Fond-du-Lac,2020,500,Total guess
+Wollaston Lake,2020,2000,Total guess
+La Ronge,2020,5000,Total guess
+Prince Albert,2020,25000,300k visitors to a nearby national park
+Regina,2020,177000,2.48m annual visitors
+Saskatoon,2020,196000,2.744m annual visitors
+Stony Rapids,2020,1000,Total guess
+Uranium City,2020,500,Total guess
+Berens River,2020,1000,Total guess
+Bloodvein,2020,1000,Total guess
+Brandon,2020,50000,2% of 1m visitors fly
+Brochet,2020,500,Total guess
+Cross Lake,2020,1500,Total guess
+Flin Flon,2020,2000,Total guess
+Gillam,2020,1500,Total guess
+Gimli,2020,10000,Total guess
+Gods Lake Narrows,2020,500,Total guess
+Island Lake,2020,500,Total guess
+Lac Brochet,2020,500,Total guess
+Little Grand Rapids,2020,500,Total guess
+Gods River,2020,500,Total guess
+Pukatawagan,2020,500,Total guess
+Norway House,2020,1000,Total guess
+Oxford House,2020,500,Total guess
+Poplar River,2020,500,Total guess
+Red Sucker Lake,2020,500,Total guess
+Winnipeg,2020,300000,4.2m visitors
+St. Theresa Point,2020,1000,Total guess
+Shamattawa,2020,500,Total guess
+South Indian Lake,2020,1000,Total guess
+Tadoule Lake,2020,500,Total guess
+The Pas,2020,1000,Total guess
+Thompson,2020,1000,Total guess
+York Landing,2020,500,Total guess
+Bearskin Lake,2020,500,Total guess
+Cat Lake,2020,500,Total guess
+Fort Hope,2020,500,Total guess
+Fort Albany,2020,500,Total guess
+Fort Severn,2020,500,Total guess
+Kasabonika,2020,500,Total guess
+Kashechewan,2020,500,Total guess
+Kingfisher Lake,2020,500,Total guess
+Kingston (ON),2020,178000,1.24m overnight visitors
+London (ON),2020,300000,2.1m overnight visitors
+Ogoki Post,2020,500,Total guess
+Moosonee,2020,500,Total guess
+Bracebridge,2020,400000,Popular cottaging destination; 2.75m overnight visitors
+Muskrat Dam,2020,500,Total guess
+Greenstone,2020,2000,Total guess
+Lansdowne House,2020,500,Total guess
+Summer Beaver,2020,500,Total guess
+North Bay,2020,35000,240k overnight visitors
+Weagamow Lake,2020,1000,Total guess
+North Spirit Lake,2020,500,Total guess
+Ottawa,2020,700000,4.9m overnight visitors
+Peawanuck,2020,500,Total guess
+Pelee Island,2020,2100,70000 visitors annually. Assume 3% fly
+Pickle Lake,2020,10000,Total guess
+Pikangikum,2020,500,Total guess
+Red Lake,2020,8000,Total guess
+Kenora,2020,57000,800k total visitors per year
+Sachigo Lake,2020,500,Total guess
+St. Catharine's,2020,704000,4.93m overnight visitors
+Sandy Lake,2020,500,Total guess
+Sault Ste Marie (ON),2020,10000,Total guess
+Sioux Lookout,2020,45000,620k visitors
+Sudbury,2020,86000,1.2m annual visitors
+Thunder Bay,2020,28000,390000 annual visitors
+Timmins,2020,5000,Supposedly only 30kish overnight visitors per year
+Toronto,2020,2500000,17.4m overnight visitors
+Wapekeka,2020,500,Total guess
+Waterloo (ON),2020,290000,2m overnight visitors
+Wawa,2020,15000,Total guess
+Webequie,2020,500,Total guess
+Windsor,2020,130000,900k overnight visitors
+Wunnumin Lake,2020,500,Total guess
+Montreal,2020,822000,Only 12.5m visitors; 46% overnight
+Akulivik,2020,500,Total guess
+Aupaluk,2020,500,Total guess
+Baie-Comeau,2020,20000,200k annual visitors; assume 10% fly
+Bonaventure,2020,15750,945000 annual visitors; assume 1/10 fly and 1/6th of those go to Bonaventure
+Chevery,2020,1500,Total guess
+Chibougamau/Chapais,2020,1500,Total guess
+Chisasibi,2020,2000,Total guess
+Eastmain,2020,1000,Total guess
+Havre-Saint-Pierre,2020,5000,Total guess
+Iles de la Madeleine,2020,35000,70k overnight visitors; assume half fly
+Inukjuak,2020,500,Total guess
+Ivujivik,2020,500,Total guess
+Kangiqsualujjuaq,2020,500,Total guess
+Kangiqsujuaq,2020,500,Total guess
+Kangirsuk,2020,500,Total guess
+Kuujjuaq,2020,500,Total guess
+Kuujjuarapik,2020,500,Total guess
+Radisson,2020,2000,Total guess
+La Romaine,2020,1500,Total guess
+La Tabatiere,2020,1500,Total guess
+Blanc-Sablon,2020,3000,Total guess
+Gaspe,2020,47250,945000 annual visitors; assume 1/10 fly and half go to Gaspe
+Mont-Joli,2020,31500,945000 annual visitors; assume 1/10 fly and 1/3rd of those go to Mont Joli
+Natashquan,2020,2000,Total guess
+Port-Menier,2020,4000,8k tourists per year; assume half take the ferry
+Puvirnituq,2020,500,Total guess
+Quaqtaq,2020,500,Total guess
+Rouyn-Noranda,2020,20000,500000 visitors to the region; assume 40% to Rouyn Noranda and the balance to Val-d'Or
+Saint-Augustin,2020,1000,Total guess
+Salluit,2020,500,Total guess
+Schefferville,2020,500,Total guess
+Sept-Iles,2020,15000,Total guess
+Tasiujaq,2020,500,Total guess
+Tete a la Baleine,2020,1000,Total guess
+Umiujaq,2020,500,Total guess
+Val-d'Or,2020,30000,500000 visitors to the region; assume 40% to Rouyn Noranda and the balance to Val-d'Or
+Waskaganish,2020,1000,Total guess
+Quebec City,2020,450000,Only 4.5m annual visitors
+Wemindji,2020,500,Total guess
+Mont Tremblant,2020,260000,2.5m visitors to the resort town
+Saguenay,2020,170000,1.7m visitors per year
+Sarnia,2020,190000,1.9m visitors per year
+Williams Lake,2020,25000,Total guess
+Saint John,2020,110000,1.5m annual visitors
+Moncton,2020,100000,1.4m annual visitors
+Miramichi,2020,9000,Total guess
+Fredericton,2020,10000,Total guess
+Bathurst,2020,10000,100k tourists per year
+Halifax,2020,210000,2.1m visitors
+Sydney (NS),2020,92000,581k overnight visitors
+Yarmouth,2020,35000,Total guess
+Charlottetown,2020,135133,1.12m overnight visitors to PEI; assume 1/5 fly and 60% stay near Charlottetown
+Summerside,2020,90089,1.12m overnight visitors to PEI; assume 1/5 fly and 40% stay near Summerside
+Churchill Falls,2020,1000,Total guess
+Deer Lake,2020,48250,Guess; Gros Morne NP is nearby and gets 193k annual visitors
+Gander,2020,30000,Guess; Twilingate is nearby
+Happy Valley Goose Bay,2020,2500,Total guess
+Hopedale,2020,500,Total guess
+Makkovik,2020,500,Total guess
+Nain,2020,500,Total guess
+Natuashish,2020,500,Total guess
+Postville,2020,500,Total guess
+Rigolet,2020,500,Total guess
+St. Anthony,2020,30000,Total guess
+St. John's,2020,200000,Guess; most tourism to Newfoundland and Labrador is here
+Stephenville,2020,10000,Total guess
+Labrador City,2020,1000,Total guess
+St. Pierre,2022,7000,12k annual tourists; some cruise passengers
+Miquelon,2022,1500,12k annual tourists to the whole territory; some cruise passengers
+Acapulco,2026,1361593,5.4m overnight visitors - mostly domestic. Seems high
+Aguascalientes,2026,175000,700k overnight visitors per year
+Campeche,2020,91364,365k overnight visitors per year
+Cancun,1970,100,Total guess
+Cancun,2023,2500000,10m overnight visitors per year
+Isla de Cedros,2020,1000,What Google says
+Chetumal,2020,110000,660k annual visitors
+Chichen Itza,2020,145000,2.18m annual visitors; assume US flight ratios
+Chihuahua,2020,121000,726k annual visitors
+Ciudad Constitucion,2020,12000,Total guess
+Ciudad del Carmen,2025,25000,150k visitors in 2025
+Ciudad Juarez,2020,170000,1m visitors per year
+Ciudad Obregon,2020,50000,Guess; not much tourism
+Ciudad Victoria,2020,15000,Guess; not much tourism
+Colima,2020,40000,240k visitors
+Cozumel,2020,800000,9m tourists; 8m+ are ferries and cruises
+Creel,2020,63936,383612 annual visitors
+Culiacan,2020,83000,Guess; the zoo sees 400k
+Durango (Mexico),2020,135000,800k tourists per year
+Ensenada,2020,100000,1m cruise passengers per year; assume an equal number of non-cruise (which seems low but also seems to be correct based on google searches); use 1/10 becuase it's near the US border
+Guadalajara,2020,961250,3.845m overnight visitors
+Guyamas,2020,200000,1.2m visitors per year
+Guerrero Negro,2020,2000,Total guess
+Hermosillo,2020,250000,Guess; this is where most Sonora tourism happens
+Huatulco,2020,100000,600k annual visitors
+Ixtapa/Zihuatanejo,2020,175000,1.04m annual visitors
+Ixtepec,2020,10000,Total guess
+La Paz (Mexico),2020,200000,800k non-cruise overnight visitors
+Lazaro Cardenas,2020,5000,Total guess
+Leon,2020,375000,1.5m annual overnight visitors
+Loreto,2020,40000,120k annual visitors
+Cabo San Lucas,2020,629000,3.77m visitors per year
+Los Mochis,2020,10000,Guess; does not look like a place with much tourism
+Manzanillo,2020,125000,750k annual visitors
+Matamoros,2020,29600,"296k annual visitors. Because it's a border town, divide by 10 instead of 6"
+Mazatlan,2020,430000,2.6m annual visitors
+Merida,2020,500000,3m annual visitors
+Mexicali,2020,30000,Total guess
+Mexico City,2020,6600000,"Overall tourism rivals NYC tourism (66m ish), but probably a higher proportion of people who fly. Divide by 10 and not 6 like the rest of Mexico just to not overtake Florida. But also this matches the 28m who stay overnight divided by 4"
+Minatitlan/Coatzacoalcos,2020,118750,475k overnight visitors
+Monterrey,2020,850000,3.4m annual overnight visitors
+Morelia,2020,193750,775k annual overnight visitors
+Nuevo Laredo,2020,60000,Total guess
+Oaxaca,2020,500000,3m annual tourists
+Palenque,2020,200000,nearly 1m visitors per year to a nearby park
+Piedras Negras,2020,10000,Total guess
+Puebla,2020,350000,2.1m annual visitors
+Puerto Balleto,2020,2000,5000 visitors per year due to regulations; assume 60% take the ferry (might be low?)
+Puerto Escondido,2020,130000,800k annual visitors
+Puerto Vallarta,2020,1566250,6265000 annual overnight visitors
+Queretaro,2020,230000,1.38m annual visitors
+Reynosa,2020,60000,Total guess
+San Luis Potosi,2020,325000,1.3m overnight tourists
+Tampico,2020,900000,Beach destination; 6m annual visitors
+Tapachula,2020,250000,1m overnight visitors
+Tepic,2020,100000,Total guess
+Tijuana,2020,188000,"1.13m annual visitors, excluding the 50m who cross the border"
+Toluca,2020,229139,916554 overnight visitors
+Torreon,2020,250000,1m overnight visitors
+Tulum,2020,279865,1679k visitors per year
+Tuxtla Gutierrez,2020,462500,1.85m overnight visitors per year
+Uruapan,2020,150000,Total guess
+Veracruz,2020,675000,2.7m overnight visitors
+Villahermosa,2020,225000,900k overnight visitors
+Zacatecas,2020,168750,675k overnight visitors
+Saltillo,2020,250000,1.5m annual visitors
+Monclova,2020,37500,150k annual overnight visitors
+Poza Rica,2020,75000,Total guess
+Xalapa,2020,205000,820k overnight visitors
+Cuernavaca,2020,100000,600k annual visitors
+Pachuca,2020,115000,460k annual overnight visitors
+Sarteneja,2020,2500,Total guess
+Ambergris Caye,2020,60000,180k overnight visitors. Assume 2/3rds take the ferry from the mainland
+Punta Gorda,2020,6500,Toledo District sees 11k overnight visitors
+Placencia,2020,49140,54600 overnight visitors
+Orange Walk,2020,4500,5000 overnight visitors; vast majority of Belize tourists are from the US
+Independence (Belize),2020,9600,Rest of Toledo District visitors plus 1/2 of 5000 overnight tourists to Stann Creek
+Dangriga,2020,28325,"28k overnight visitors to Hopkins, near Dangriga; rest of Stann Creek district visitors"
+Caye Caulker,2020,26500,80k overnight visitors. Assume 2/3rds take the ferry from the mainland
+Belize City,2020,231000,"Assume 90% of the ferrygoers to Caye Caulker and Ambergris fly here; add 75000 as a guess for the mainland, which might be high but total tourism to Belize is about 500k per year and I assume 90% fly so the numbers check out"
+Corozal,2020,4500,Total guess
+San Ignacio,2020,2500,Total guess
+Retalhuleu,2020,100000,"60% Guatemala tourists come from Central America; so assume half of all tourists fly. Retalhuleu is supposedly a popular tourist destination, but with locals; this is a guess"
+Quetzaltenango,2020,100000,200k overnight visitors
+Puerto Barrios,2020,125000,Guess; this seems likely to be heavily touristed
+Huehuetenango,2020,10000,Guess; seems unlikely to be heavily touristed
+Guatemala City,2020,500000,1m annual overnight visitors
+Flores,2020,267117,500kish overnight visitors
+San Salvador,2024,796747,"Assume 1/4 of visitors fly (most tourists are central America, Honduras, and Guatemala). 3186989 annual overnight visitors"
+Tegucigalpa,2024,100000,Guess; 677k total overnight tourists who arrive by plane
+Utila,2024,10000,Total guess
+Trujillo,2024,3000,Total guess
+San Pedro Sula,2024,250000,Total guess
+Roatan,2024,315000,"415k annual overnight tourists, but some fly to San Pedro Sula and take the ferry so move 100k over"
+Puerto Lempira,2024,1000,Total guess
+La Ceiba,2024,40000,Total guess
+Guanaja,2024,7500,Total guess
+Managua,2025,274094,"900kish tourists, 70% are overland tourists. Subtract 10k for Ometepe"
+Puerto Cabezas,2025,2500,Total guess
+Bluefields,2025,2500,Total guess
+Corn Island,2025,75000,75k annual tourists
+Ometepe,2025,14000,140k annual tourists. Assume 10% fly
+Liberia,2025,900000,900000 arrivals at LIR
+Puerto Limon,2025,15000,Total guess
+San Jose (CR),2025,1750000,1.783m tourist arrivals at SJO
+Rio Claro,2025,10000,150k tourists to the Rio Claro/Bahia Drake/Palmar Sur/Puerto Jimenez region. Assume many take surface travel from the mainland
+La Fortuna,2025,130000,"Use US figures of dividing by 7 - most people fly in elsewhere and take surface transport, but 900k total tourists"
+Nosara,2025,6000,Total guess
+Bahia Drake,2025,15000,Total guess
+Palmar Sur,2025,4000,Total guess
+Puerto Jimenez,2025,20000,Total guess
+Punta Islita,2025,6000,Total guess
+Quepos,2025,85000,"Use US figures of dividing by 7 - most people fly in elsewhere and take surface transport, but 600k total tourists"
+Tamarindo,2025,20000,Total guess
+Cobano,2025,20000,Total guess
+Tortuguero,2025,40000,Assume 80% of people fly; 200k annual visitors to the island
+Panama City,2025,1571000,2.3m tourists to Panama; most enter by plane; 100k by road
+Bocas del Toro,2025,112500,225k annual overnight visitors; assume half fly
+Changuinola,2025,5000,Doesn't seem touristy
+Chitre,2025,10000,Doesn't seem touristy
+Contadora Island,2025,10000,Very small
+David,2025,100000,Total guess
+Pedasi,2025,12000,Doesn't seem touristy
+Rio Hato,2025,50000,Total guess
+North Eleuthera,2025,95200,Most go north in Eleuthera
+South Eleuthera,2025,23800,Some go south
+Black Point,2025,5000,Total guess
+Great Exuma,2025,120000,"About 20% more go to Exuma than Eleuthera seemingly, but that would include Staniel and Black Point"
+Staniel Cay,2025,22800,Total guess
+Freeport,2025,67757,https://www.tourismtoday.com/sites/default/files/docs/Fran%20Air%20%26%20Sea%20Arrivals%2071%20thru%202025.pdf
+Inagua,2025,2500,Total guess
+Long Island,2025,30000,Total guess
+Mayaguana,2025,2500,Total guess
+Nassau,2025,1290182,https://www.tourismtoday.com/sites/default/files/docs/Fran%20Air%20%26%20Sea%20Arrivals%2071%20thru%202025.pdf
+Duncan Town,2025,1000,Total guess
+Port Nelson,2025,1500,Total guess
+San Salvador (Bahamas),2025,12500,Total guess
+Marsh Harbour,2025,35000,Total guess
+Moore's Island,2025,1500,Total guess
+Spring Point,2025,5000,Total guess
+Andros Island,2025,10000,Total guess
+Congo Town,2025,10000,Total guess
+Mangrove Cay,2025,5000,Total guess
+Great Harbour Cay,2025,17500,Total guess
+South Bimini,2025,37500,Total guess
+New Bight,2025,10000,Total guess
+Colonel Hill,2025,6250,Total guess
+Grand Turk,2025,21590,From here https://www.visittci.com/life-and-business/government/tourism-statistics
+North Caicos,2025,19083,Weighted split by hotel rooms https://gov.tc/tourismregulations/images/docs/D16%20-%20National%20Tourism%20Development%20Strategy%20and%20Action%20Plan.pdf
+Providenciales,2025,573035,
+South Caicos,2025,26047,
+Salt Cay,2025,1000,Total guess
+Baracoa,2020,5000,Guessapalooza for Cuba
+Camaguey,2020,225413,
+Cayo Coco,2020,150276,
+Holguin,2020,300551,
+Nueva Gerona,2020,30055,
+Santa Clara,2020,300551,
+Santiago (Cuba),2020,225413,
+Varadero,2020,300551,
+Manzanillo (Cuba),2020,150276,
+Cayo Largo del Sur,2020,75138,
+Cienfuegos,2020,150276,
+Grand Cayman,2025,439151,450411 total tourists https://www.ourcayman.ky/en-us/statistics/stayover-visitor-arrivals-2
+Cayman Brac,2025,9008,
+Little Cayman,2025,2252,
+Kingston,2024,232000,https://www.hoperesearchgroup.com/blog/jamaica-travel-industry-report
+Montego Bay,2024,1160000,
+Ocho Rios,2024,580000,
+Negril,2024,725000,
+Les Cayes,2019,23443,
+Jeremie,2019,4689,
+Jacmel,2019,46885,
+Port-au-Prince,2019,140656,
+Cap-Haitien,2019,70328,
+Santo Domingo,2025,1922774,https://tourismanalytics.com/dominicanrepublic-statistics.html
+Santiago (Dominican Republic),2025,974678,
+Samana,2025,53164,
+Punta Cana,2025,5422754,
+Puerto Plata,2025,389871,
+La Romana,2025,106329,
+Mayaguez,2020,15000,Total guess
+Vieques,2020,50000,Seems slightly less touristy than Culebra
+San Juan,2020,5460000,Vast majority of 5.77m PR visitors go to San Juan area: see annex 1 https://tourism.pr.gov/wp-content/uploads/2025/07/Visitor-Profile-Fiscal-Year-2023-2024.pdf
+Ponce,2020,100000,Estimated 175k overnight visitors
+Culebra,2020,75000,500k visitors per year; most take the ferry
+Ceiba,2020,30000,Total guess
+Aguadilla,2020,40000,Guess; doesn't seem all that touristy
+St. Thomas,2025,640887,
+St. Croix,2025,185349,
+Anegada,2025,3028,
+Tortola,2025,225607,
+Virgin Gorda,2025,74193,
+Anguilla,2025,114965,
+Saint Martin,2025,40000,"Unbelievably, seems to be roughly equal overnight tourism on both halves of the island. But since they're really actually nearby airports that can't be designated as such for the purpose of accurate demand modeling, let's throw the majority of the tourists at the Dutch side since most will fly there"
+Sint Maarten,2025,760000,
+St. Barthelemy,2025,272593,
+Saba,2019,15400,
+Sint Eustatius,2019,10500,
+St. Kitts,2016,132987,Assume 5% of St. Kitts arrivals actually go to Nevis
+Nevis,2016,17930,https://www.stats.gov.kn/topics/economic-statistics/tourism-and-travel/st-kitts-and-nevis-annual-passenger-arrivals-and-departures-by-air-2010-2021/
+Antigua,2025,309199,Guess that 5% of arrivals go to Barbuda
+Barbuda,2025,16274,https://statistics.gov.ag/subjects/travel-and-tourism/annual-visitor-arrivals-country/
+Montserrat,2023,7720,https://statistics.gov.ms/subjects/economic-statistics/tourism-and-travel/total-number-of-visitor-arrivals-by-type-of-visitor-annual-2005-to-2024/
+Marie Galante,2018,12500,Total guess
+Pointe a Pitre,2018,735000,
+Dominica,2025,102659,
+Martinique,2019,556000,
+St. Lucia,2025,426676,
+Barbados,2023,636603,
+St. Vincent,2025,84419,
+Bequia,2025,15075,
+Canouan,2025,15075,
+Mustique,2025,3015,
+Union Island,2025,3015,
+Carriacou,2023,8901,
+Grenada,2023,169119,
+Tobago,2024,13941,https://tourismanalytics.com/expertinsights/review-of-the-economy-2025-ministry-of-finance-august-2025
+Trinidad,2024,319685,
+Bonaire,2019,157800,
+Curacao,2025,789427,https://www.cbs.cw/tourism-2
+Aruba,2025,1515102,
