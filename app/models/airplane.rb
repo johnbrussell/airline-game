@@ -92,6 +92,7 @@ class Airplane < ApplicationRecord
   end
 
   def buy_out_lease
+    add_unbuilt_aircraft_errors
     add_pre_lease_disposition_errors
 
     buyout_fee = errors.none? ? lease_buyout_fee : nil
@@ -112,7 +113,18 @@ class Airplane < ApplicationRecord
       routes_connected_with?(airport_1.iata, airport_2.iata)
   end
 
+  def cancel_order
+    if built?
+      errors.add(:construction_date, "must be in the future to cancel an order")
+    elsif leased?
+      terminate_lease && update(base_country_group: family.country_group)
+    else
+      list_for_sale && update(owner_id: nil, base_country_group: family.country_group)
+    end
+  end
+
   def conclude_lease
+    add_unbuilt_aircraft_errors
     add_pre_lease_disposition_errors
     add_pre_operation_disposition_errors
 
@@ -190,6 +202,14 @@ class Airplane < ApplicationRecord
 
   def legroom_reputation
     Math.sqrt(1 - floor_space_used.to_f / aircraft_model.floor_space)
+  end
+
+  def list_for_sale
+    add_pre_ownership_disposition_errors
+    if operator_id.nil?
+      errors.add(:operator_id, "cannot be empty when selling an airplane")
+    end
+    errors.none? && update(operator_id: nil)
   end
 
   def maintenance_cost_per_day
@@ -274,6 +294,7 @@ class Airplane < ApplicationRecord
 
   def scrap
     add_pre_ownership_disposition_errors
+    add_unbuilt_aircraft_errors
     errors.none? &&
       owner.update(cash_on_hand: owner.cash_on_hand + scrap_value) &&
       update(
@@ -282,16 +303,9 @@ class Airplane < ApplicationRecord
       )
   end
 
-  def sell
-    add_pre_ownership_disposition_errors
-    if operator_id.nil?
-      errors.add(:operator_id, "cannot be empty when selling an airplane")
-    end
-    errors.none? && update(operator_id: nil)
-  end
-
   def sell_and_lease_back(length_in_days)
     add_pre_sale_errors
+    add_unbuilt_aircraft_errors
 
     if length_in_days < MIN_LEASE_FOR_SALE_LEASEBACK
       errors.add(:lease_expiry, "must be at least #{MIN_LEASE_FOR_SALE_LEASEBACK} days to initiate sale and leaseback agreement")
@@ -345,8 +359,6 @@ class Airplane < ApplicationRecord
   private
 
     def add_pre_lease_disposition_errors
-      add_pre_ownership_change_errors
-
       if owner_id.present?
         errors.add(:owner_id, "cannot terminate a lease for a plane that is owned")
       end
@@ -362,22 +374,20 @@ class Airplane < ApplicationRecord
       end
     end
 
-    def add_pre_ownership_change_errors
-      if !built?
-        errors.add(:construction_date, "must be in the past in order to remove it from the fleet")
-      end
-    end
-
     def add_pre_ownership_disposition_errors
       add_pre_sale_errors
       add_pre_operation_disposition_errors
     end
 
     def add_pre_sale_errors
-      add_pre_ownership_change_errors
-
       if owner_id.nil?
         errors.add(:owner_id, "cannot be empty when selling or scrapping an airplane")
+      end
+    end
+
+    def add_unbuilt_aircraft_errors
+      if !built?
+        errors.add(:construction_date, "must be in the past in order to remove it from the fleet")
       end
     end
 
@@ -435,7 +445,7 @@ class Airplane < ApplicationRecord
     end
 
     def days_left_on_lease
-      (lease_expiry - game.current_date).to_i
+      (lease_expiry - [game.current_date, construction_date].max).to_i
     end
 
     def days_to_reconfigure(new_total_seats)
@@ -461,6 +471,10 @@ class Airplane < ApplicationRecord
 
     def lease_termination_fee
       value_component_left_on_lease
+    end
+
+    def leased?
+      owner_id.nil?
     end
 
     def maintenance_rate
@@ -498,6 +512,10 @@ class Airplane < ApplicationRecord
       end
     end
 
+    def origin_destination_pairs_connected?(od_pairs)
+      od_pairs.empty? ? true : present_od_pairs_connected?(od_pairs)
+    end
+
     def owner
       Airline.find_by(id: owner_id)
     end
@@ -519,10 +537,6 @@ class Airplane < ApplicationRecord
 
     def purchase_payment
       built? ? purchase_price : new_plane_payment
-    end
-
-    def origin_destination_pairs_connected?(od_pairs)
-      od_pairs.empty? ? true : present_od_pairs_connected?(od_pairs)
     end
 
     def range_with_runway_and_elevation(runway_length, elevation)

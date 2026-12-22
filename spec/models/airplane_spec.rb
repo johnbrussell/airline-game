@@ -576,6 +576,66 @@ RSpec.describe Airplane do
     end
   end
 
+  context "cancel_order" do
+    let(:base) { Fabricate(:market, name: "A", country: "B", country_group: "Nauru", income: 100) }
+    let(:family) { Fabricate(:aircraft_family) }
+    let(:model) { Fabricate(:aircraft_model, family: family, floor_space: Airplane::ECONOMY_SEAT_SIZE * 100, takeoff_distance: 10000, speed: 1000, max_range: 13000, price: 10000000) }
+    let(:operator) { Fabricate(:airline, cash_on_hand: 10000000, base_id: base.id) }
+    let(:subject) { Fabricate(
+      :airplane,
+      aircraft_model: model,
+      aircraft_family: family,
+      base_country_group: operator.base.country_group,
+      operator_id: operator.id,
+      owner_id: operator.id,
+      construction_date: Game.find(operator.game_id).current_date - 1.day,
+    ) }
+
+    it "does nothing when the construction date of the plane is in the past" do
+      subject.cancel_order
+
+      subject.reload
+
+      expect(subject.owner_id).to eq operator.id
+      expect(subject.operator_id).to eq operator.id
+      expect(subject.base_country_group).to eq base.country_group
+      expect(subject.errors.full_messages).to include "Construction date must be in the future to cancel an order"
+    end
+
+    it "charges a lease termination fee and resets the operator and country group when the construction date is in the future and the airplane is leased" do
+      current_date = Game.find(operator.game_id).current_date
+      lease_rate = 1000
+      operator_original_cash_on_hand = operator.cash_on_hand
+      subject.update(construction_date: current_date + 1.day, owner_id: nil, lease_expiry: current_date + 2.days, lease_rate: lease_rate)
+
+      subject.cancel_order
+
+      subject.reload
+      operator.reload
+
+      expect(subject.errors.empty?).to be true
+      expect(subject.operator_id).to be nil
+      expect(subject.base_country_group).to eq family.country_group
+      expect(subject.lease_rate).to be nil
+      expect(subject.lease_expiry).to be nil
+      expect(operator.cash_on_hand).to be < operator_original_cash_on_hand
+      expect(operator.cash_on_hand).to be > operator_original_cash_on_hand - lease_rate
+    end
+
+    it "resets the owner, operator, and country group when the construction date is in the future" do
+      subject.update(construction_date: Game.find(operator.game_id).current_date + 1.day)
+
+      subject.cancel_order
+
+      subject.reload
+
+      expect(subject.errors.empty?).to be true
+      expect(subject.owner_id).to be nil
+      expect(subject.operator_id).to be nil
+      expect(subject.base_country_group).to eq family.country_group
+    end
+  end
+
   context "conclude_lease" do
     let(:purchase_price_new) { 100000000 }
     let(:initial_cash_on_hand) { 1000000 }
@@ -1575,6 +1635,67 @@ RSpec.describe Airplane do
     end
   end
 
+  context "list_for_sale" do
+    let(:family) { Fabricate(:aircraft_family) }
+    let(:model) { Fabricate(:aircraft_model, family: family, floor_space: Airplane::ECONOMY_SEAT_SIZE * 100, takeoff_distance: 10000, speed: 1000, max_range: 13000) }
+    let(:owner) { Fabricate(:airline, cash_on_hand: 1000000) }
+    let(:subject) { Fabricate(:airplane, aircraft_model: model, aircraft_family: family, base_country_group: owner.base.country_group, operator_id: owner.id, owner_id: owner.id) }
+
+    it "does not sell the airplane when it operates routes" do
+      game = Game.find(owner.game_id)
+      bos = Fabricate(:airport, iata: "BOS", market: owner.base, runway: 10000, exclusive_catchment: 1)
+      bos_gates = Gates.create!(airport: bos, game: game, current_gates: 5)
+      Slot.create!(lessee_id: owner.id, gates: bos_gates)
+      Population.create!(market_id: owner.base.id, year: 2000, population: 100)
+      Tourists.create!(market_id: owner.base.id, year: 2000, volume: 10)
+      other_market = Fabricate(:market, name: "Los Angeles")
+      lax = Fabricate(:airport, iata: "LAX", market: other_market, runway: 10000, exclusive_catchment: 1)
+      lax_gates = Gates.create!(airport: lax, game: game, current_gates: 5)
+      Slot.create!(lessee_id: owner.id, gates: lax_gates)
+      airline_route = AirlineRoute.create!(airline: owner, origin_airport: bos, destination_airport: lax, economy_price: 1, business_price: 2, premium_economy_price: 2)
+      AirplaneRoute.new(airplane: subject, route: airline_route, flight_cost: 1, frequencies: 1, block_time_mins: 1).save(validate: false)
+
+      subject.reload
+
+      expect(subject.list_for_sale).to be false
+      expect(subject.errors.full_messages).to include "Routes cannot be flown by an aircraft for it to be removed from the fleet"
+      expect(Airplane.with_operator(owner)).to include subject
+      expect(subject.operator_id).to eq owner.id
+      expect(subject.owner_id).to eq owner.id
+      expect(subject.airplane_routes.count).to eq 1
+    end
+
+    it "does not sell the airplane when it has no operator" do
+      subject.update(operator_id: nil)
+
+      expect(subject.list_for_sale).to be false
+      expect(subject.errors.full_messages).to include "Operator cannot be empty when selling an airplane"
+      expect(subject.owner_id).to eq owner.id
+    end
+
+    it "does not sell the airplane when it has no owner" do
+      subject.update(owner_id: nil)
+
+      expect(subject.list_for_sale).to be false
+      expect(subject.errors.full_messages).to include "Owner cannot be empty when selling or scrapping an airplane"
+      expect(Airplane.with_operator(owner)).to include subject
+      expect(subject.operator_id).to eq owner.id
+    end
+
+    it "removes the airplane from the operator's fleet, but does not change its ownership" do
+      expect(Airplane.with_operator(owner)).to include subject
+      expect(subject.operator_id).to eq owner.id
+      expect(subject.owner_id).to eq owner.id
+      expect(subject.airplane_routes.count).to eq 0
+
+      subject.list_for_sale
+
+      expect(subject.operator_id).to be nil
+      expect(subject.owner_id).to eq owner.id
+      expect(Airplane.with_operator(owner)).not_to include subject
+    end
+  end
+
   context "num_seats" do
     it "is equal to the number of seats on the airplane" do
       family = Fabricate(:aircraft_family)
@@ -2439,77 +2560,6 @@ RSpec.describe Airplane do
     end
   end
 
-  context "sell" do
-    let(:family) { Fabricate(:aircraft_family) }
-    let(:model) { Fabricate(:aircraft_model, family: family, floor_space: Airplane::ECONOMY_SEAT_SIZE * 100, takeoff_distance: 10000, speed: 1000, max_range: 13000) }
-    let(:owner) { Fabricate(:airline, cash_on_hand: 1000000) }
-    let(:subject) { Fabricate(:airplane, aircraft_model: model, aircraft_family: family, base_country_group: owner.base.country_group, operator_id: owner.id, owner_id: owner.id) }
-
-    it "does not sell the airplane when it operates routes" do
-      game = Game.find(owner.game_id)
-      bos = Fabricate(:airport, iata: "BOS", market: owner.base, runway: 10000, exclusive_catchment: 1)
-      bos_gates = Gates.create!(airport: bos, game: game, current_gates: 5)
-      Slot.create!(lessee_id: owner.id, gates: bos_gates)
-      Population.create!(market_id: owner.base.id, year: 2000, population: 100)
-      Tourists.create!(market_id: owner.base.id, year: 2000, volume: 10)
-      other_market = Fabricate(:market, name: "Los Angeles")
-      lax = Fabricate(:airport, iata: "LAX", market: other_market, runway: 10000, exclusive_catchment: 1)
-      lax_gates = Gates.create!(airport: lax, game: game, current_gates: 5)
-      Slot.create!(lessee_id: owner.id, gates: lax_gates)
-      airline_route = AirlineRoute.create!(airline: owner, origin_airport: bos, destination_airport: lax, economy_price: 1, business_price: 2, premium_economy_price: 2)
-      AirplaneRoute.new(airplane: subject, route: airline_route, flight_cost: 1, frequencies: 1, block_time_mins: 1).save(validate: false)
-
-      subject.reload
-
-      expect(subject.sell).to be false
-      expect(subject.errors.full_messages).to include "Routes cannot be flown by an aircraft for it to be removed from the fleet"
-      expect(Airplane.with_operator(owner)).to include subject
-      expect(subject.operator_id).to eq owner.id
-      expect(subject.owner_id).to eq owner.id
-      expect(subject.airplane_routes.count).to eq 1
-    end
-
-    it "does not sell the airplane when it has no operator" do
-      subject.update(operator_id: nil)
-
-      expect(subject.sell).to be false
-      expect(subject.errors.full_messages).to include "Operator cannot be empty when selling an airplane"
-      expect(subject.owner_id).to eq owner.id
-    end
-
-    it "does not sell the airplane when it has no owner" do
-      subject.update(owner_id: nil)
-
-      expect(subject.sell).to be false
-      expect(subject.errors.full_messages).to include "Owner cannot be empty when selling or scrapping an airplane"
-      expect(Airplane.with_operator(owner)).to include subject
-      expect(subject.operator_id).to eq owner.id
-    end
-
-    it "does not sell the airplane when it has not yet been constructed" do
-      subject.update(construction_date: Game.find(owner.game_id).current_date + 1.day)
-
-      expect(subject.sell).to be false
-      expect(subject.errors.full_messages).to include "Construction date must be in the past in order to remove it from the fleet"
-      expect(Airplane.with_operator(owner)).to include subject
-      expect(subject.operator_id).to eq owner.id
-      expect(subject.owner_id).to eq owner.id
-    end
-
-    it "removes the airplane from the operator's fleet, but does not change its ownership" do
-      expect(Airplane.with_operator(owner)).to include subject
-      expect(subject.operator_id).to eq owner.id
-      expect(subject.owner_id).to eq owner.id
-      expect(subject.airplane_routes.count).to eq 0
-
-      subject.sell
-
-      expect(subject.operator_id).to be nil
-      expect(subject.owner_id).to eq owner.id
-      expect(Airplane.with_operator(owner)).not_to include subject
-    end
-  end
-
   context "sell_and_lease_back" do
     let(:purchase_price_new) { 100000000 }
     let(:initial_cash_on_hand) { 1000000 }
@@ -2889,22 +2939,6 @@ RSpec.describe Airplane do
         construction_date: Game.find(operator.game_id).current_date - 100.days,
         end_of_useful_life: Game.find(operator.game_id).current_date + model.useful_life * AircraftModel::DAYS_PER_YEAR - 100.days,
     ) }
-
-    it "returns false if the airplane is not yet constructed" do
-      subject.update(construction_date: Game.find(operator.game_id).current_date + 1.day)
-
-      expect(subject.terminate_lease).to be false
-
-      subject.reload
-      operator.reload
-
-      expect(subject.lease_expiry).to eq initial_lease_expiry
-      expect(subject.lease_rate).to eq initial_lease_rate
-      expect(subject.operator_id).to eq operator.id
-      expect(Airplane.with_operator(operator)).to include subject
-      expect(operator.cash_on_hand).to eq initial_cash_on_hand
-      expect(subject.errors.full_messages).to include "Construction date must be in the past in order to remove it from the fleet"
-    end
 
     it "returns false if the airplane is not leased" do
       subject.update(owner_id: operator.id)
