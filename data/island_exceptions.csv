@@ -9,6 +9,10 @@ Waimea,Hilo,TRUE
 Kona,Waimea,TRUE
 Kahului,Kapalua,TRUE
 Kapalua,Kahului,TRUE
+Hana,Kahului,TRUE
+Kahului,Hana,TRUE
+Hana,Kapalua,TRUE
+Kapalua,Hana,TRUE
 North Eleuthera,South Eleuthera,TRUE
 South Eleuthera,North Eleuthera,TRUE
 Kingston,Ocho Rios,TRUE
