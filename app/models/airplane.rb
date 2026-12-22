@@ -512,6 +512,10 @@ class Airplane < ApplicationRecord
       end
     end
 
+    def origin_destination_pairs_connected?(od_pairs)
+      od_pairs.empty? ? true : present_od_pairs_connected?(od_pairs)
+    end
+
     def owner
       Airline.find_by(id: owner_id)
     end
@@ -533,10 +537,6 @@ class Airplane < ApplicationRecord
 
     def purchase_payment
       built? ? purchase_price : new_plane_payment
-    end
-
-    def origin_destination_pairs_connected?(od_pairs)
-      od_pairs.empty? ? true : present_od_pairs_connected?(od_pairs)
     end
 
     def range_with_runway_and_elevation(runway_length, elevation)
