@@ -12,6 +12,7 @@ class PopulatableTest < ActiveSupport::TestCase
       is_national_capital: true,
       country: "Nauru",
       country_group: "Nauru",
+      language: "Nauruan",
       airports: [
         Airport.new(
           iata: "INU",
