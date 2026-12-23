@@ -120,6 +120,7 @@ class GameData::Inputter < ApplicationRecord
           income: data_point["Income"],
           is_national_capital: data_point["isNationalCapital"].downcase == "yes",
           is_island: data_point["isIsland"].downcase == "yes",
+          language: data_point["language"],
         )
       else
         Market.new(
@@ -130,6 +131,7 @@ class GameData::Inputter < ApplicationRecord
           income: data_point["Income"],
           is_national_capital: data_point["isNationalCapital"].downcase == "yes",
           is_island: data_point["isIsland"].downcase == "yes",
+          language: data_point["language"],
         ).save!
       end
     end
