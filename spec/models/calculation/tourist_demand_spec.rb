@@ -29,6 +29,7 @@ RSpec.describe Calculation::TouristDemand do
       airports: [airport_1],
       populations: [population_1],
       tourists: [tourists_1],
+      language: "English",
     ).save!
     population_2 = Population.new(
       year: 2020,
@@ -57,6 +58,7 @@ RSpec.describe Calculation::TouristDemand do
       airports: [airport_2],
       populations: [population_2],
       tourists: [tourists_2],
+      language: "English",
     ).save!
     population_3 = Population.new(
       year: 2020,
@@ -95,6 +97,7 @@ RSpec.describe Calculation::TouristDemand do
       airports: [airport_3a, airport_3b],
       populations: [population_3],
       tourists: [tourists_3],
+      language: "English",
     ).save!
     population_4 = Population.new(
       year: 2020,
@@ -123,6 +126,7 @@ RSpec.describe Calculation::TouristDemand do
       airports: [airport_4],
       populations: [population_4],
       tourists: [tourists_4],
+      language: "English",
     ).save!
     inertia_route_service = instance_double(Calculation::InertiaRouteService, flight_cost: 10000)
     allow(Calculation::InertiaRouteService).to receive(:new).and_return(inertia_route_service)

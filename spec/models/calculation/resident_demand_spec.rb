@@ -121,6 +121,7 @@ RSpec.describe Calculation::ResidentDemand do
       airports: [airport_1],
       populations: [population_1],
       tourists: [tourists_1],
+      language: "English",
     ).save!
     Market.new(
       name: "Micronesia",
@@ -131,6 +132,7 @@ RSpec.describe Calculation::ResidentDemand do
       airports: [airport_3a, airport_3b],
       populations: [population_3],
       tourists: [tourists_3],
+      language: "English",
     ).save!
     Market.new(
       name: "Kosrae",
@@ -141,6 +143,7 @@ RSpec.describe Calculation::ResidentDemand do
       airports: [airport_2],
       populations: [population_2],
       tourists: [tourists_2],
+      language: "English",
     ).save!
     Market.new(
       name: "Yap",
@@ -151,6 +154,7 @@ RSpec.describe Calculation::ResidentDemand do
       airports: [airport_4],
       populations: [population_4],
       tourists: [tourists_4],
+      language: "English",
     ).save!
     allow(Calculation::InertiaRouteService).to receive(:new).and_return(inertia_route_service)
   end
