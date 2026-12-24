@@ -34,7 +34,7 @@ class Calculation::TouristDemand
     end
 
     def income_multiplier
-      [1, relative_income ** 2].max
+      [1, relative_income].max
     end
 
     def language_multiplier

@@ -219,7 +219,7 @@ RSpec.describe Calculation::TouristDemand do
       yap = Market.find_by!(name: "Yap")
 
       actual = Calculation::TouristDemand.new(pohnpei.airports.first, yap.airports.last, Date.today).demand
-      expected = yap.populations.first.population * 4.0
+      expected = yap.populations.first.population * 2.0
 
       assert actual == expected
     end
