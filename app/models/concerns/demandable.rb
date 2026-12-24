@@ -50,4 +50,8 @@ module Demandable
     def same_country_group?
       origin_market.country_group == destination_market.country_group
     end
+
+    def same_language?
+      origin_market.language == destination_market.language
+    end
 end

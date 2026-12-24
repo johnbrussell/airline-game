@@ -1,9 +1,9 @@
 require "rails_helper"
 
 RSpec.describe Demandable do
-  airport1 = Airport.new(market: Market.new(country: "United States"))
-  airport2 = Airport.new(market: Market.new(country: "United States"))
-  airport3 = Airport.new(market: Market.new(country: "Canada", country_group: "Empire of Canada"))
+  airport1 = Airport.new(market: Market.new(country: "United States", language: "English"))
+  airport2 = Airport.new(market: Market.new(country: "United States", language: "American"))
+  airport3 = Airport.new(market: Market.new(country: "Canada", country_group: "Empire of Canada", language: "English"))
   airport4 = Airport.new(market: Market.new(country: "Not Canada", country_group: "Empire of Canada"))
 
   context "domestic?" do
@@ -58,6 +58,20 @@ RSpec.describe Demandable do
 
       expect(subject.send(:domestic?)).to be false
       expect(subject.send(:same_country_group?)).to be false
+    end
+  end
+
+  context "same_language?" do
+    it "is true when the airports' markets speak the same language" do
+      subject = TestClass.new(airport1, airport3, Date.today)
+
+      expect(subject.send(:same_language?)).to be true
+    end
+
+    it "is false when the airports' markets do not speak the same language" do
+      subject = TestClass.new(airport1, airport2, Date.today)
+
+      expect(subject.send(:same_language?)).to be false
     end
   end
 end

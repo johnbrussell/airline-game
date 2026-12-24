@@ -188,6 +188,18 @@ RSpec.describe Calculation::TouristDemand do
       expect(actual).to eq expected
     end
 
+    it "demand is reduced by an additional factor of 4/3rds when the destination does not speak the same language" do
+      Market.find_by!(name: "Pohnpei").update!(language: "Pohnpeian")
+
+      pohnpei = Market.find_by!(name: "Pohnpei")
+      yap = Market.find_by!(name: "Yap")
+
+      actual = Calculation::TouristDemand.new(pohnpei.airports.first, yap.airports.last, Date.today).demand
+      expected = yap.populations.first.population / 4.0 * 3.0
+
+      assert actual == expected
+    end
+
     it "uses the island demand curve when the origin is an island" do
       Market.find_by!(name: "Micronesia").update!(is_island: true)
 
