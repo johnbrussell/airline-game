@@ -47,6 +47,10 @@ module Demandable
       @origin_market ||= @origin.market
     end
 
+    def relative_income
+      destination_market.income / origin_market.income.to_f
+    end
+
     def same_country_group?
       origin_market.country_group == destination_market.country_group
     end

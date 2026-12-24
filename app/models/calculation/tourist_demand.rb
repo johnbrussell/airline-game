@@ -5,7 +5,7 @@ class Calculation::TouristDemand
     if origin_market == destination_market || between_rival_countries?
       0
     else
-      market_population / 100.0 * distance_demand * border_multiplier * language_multiplier
+      market_population / 100.0 * distance_demand * border_multiplier * language_multiplier * income_multiplier
     end
   end
 
@@ -31,6 +31,10 @@ class Calculation::TouristDemand
       else
         demand_curve.relative_demand(flight_distance)
       end
+    end
+
+    def income_multiplier
+      [1, relative_income ** 2].max
     end
 
     def language_multiplier

@@ -200,6 +200,30 @@ RSpec.describe Calculation::TouristDemand do
       assert actual == expected
     end
 
+    it "demand is not reduced when the destination income is lower" do
+      Market.find_by!(name: "Pohnpei").update!(income: 200)
+
+      pohnpei = Market.find_by!(name: "Pohnpei")
+      yap = Market.find_by!(name: "Yap")
+
+      actual = Calculation::TouristDemand.new(pohnpei.airports.first, yap.airports.last, Date.today).demand
+      expected = yap.populations.first.population
+
+      assert actual == expected
+    end
+
+    it "demand is increased by an additional factor of the relative income of the destination when the destination income is higher" do
+      Market.find_by!(name: "Yap").update!(income: 200)
+
+      pohnpei = Market.find_by!(name: "Pohnpei")
+      yap = Market.find_by!(name: "Yap")
+
+      actual = Calculation::TouristDemand.new(pohnpei.airports.first, yap.airports.last, Date.today).demand
+      expected = yap.populations.first.population * 4.0
+
+      assert actual == expected
+    end
+
     it "uses the island demand curve when the origin is an island" do
       Market.find_by!(name: "Micronesia").update!(is_island: true)
 
