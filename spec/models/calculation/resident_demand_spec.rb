@@ -369,6 +369,23 @@ RSpec.describe Calculation::ResidentDemand do
       assert actual_leisure == expected_leisure
     end
 
+    it "demand is reduced proportionately to the lower income at the destination" do
+      Market.find_by!(name: "Pohnpei").update!(income: 200, is_island: false)
+
+      pohnpei = Market.find_by!(name: "Pohnpei")
+      kosrae = Market.find_by!(name: "Kosrae")
+      yap = Market.find_by!(name: "Yap")
+
+      actual_business = Calculation::ResidentDemand.new(pohnpei.airports.first, kosrae.airports.first, Date.today).business_demand
+      expected_business = 1000 / 4.0
+
+      actual_leisure = Calculation::ResidentDemand.new(pohnpei.airports.first, yap.airports.last, Date.today).leisure_demand
+      expected_leisure = yap.populations.first.population / 4.0
+
+      assert actual_business == expected_business
+      assert actual_leisure == expected_leisure
+    end
+
     it "demand uses the island demand curve when the origin is an island" do
       micronesia = Market.find_by!(name: "Micronesia")
       kosrae = Market.find_by!(name: "Kosrae")

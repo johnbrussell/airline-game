@@ -229,6 +229,31 @@ RSpec.describe Calculation::GovernmentDemand do
       assert_in_epsilon actual, expected, 0.000001
     end
 
+    it "does not change when the income is lower at the destination and the flight is domestic" do
+      Market.find_by!(name: "Pohnpei").update!(income: 200)
+
+      pohnpei = Market.find_by!(name: "Pohnpei")
+      kosrae = Market.find_by!(name: "Kosrae")
+
+      actual = Calculation::GovernmentDemand.new(pohnpei.airports.first, kosrae.airports.first, Date.today).demand
+      expected = Calculation::DemandCurve.new(:business).relative_demand_island(Calculation::Distance.between_airports(pohnpei.airports.first, kosrae.airports.first)) / 100.0 * kosrae.populations.first.population
+
+      assert_in_epsilon actual, expected, 0.000001
+    end
+
+    it "is reduced proportional to the cube of the lower income at the destination when the flight is international" do
+      Market.find_by!(name: "Pohnpei").update!(income: 200)
+      Market.find_by!(name: "Kosrae").update!(country: "Kosrae Republic")
+
+      pohnpei = Market.find_by!(name: "Pohnpei")
+      kosrae = Market.find_by!(name: "Kosrae")
+
+      actual = Calculation::GovernmentDemand.new(pohnpei.airports.first, kosrae.airports.first, Date.today).demand
+      expected = Calculation::DemandCurve.new(:business).relative_demand_island(Calculation::Distance.between_airports(pohnpei.airports.first, kosrae.airports.first)) / 100.0 * kosrae.populations.first.population * 33 / 100.0 / 8
+
+      assert_in_epsilon actual, expected, 0.000001
+    end
+
     it "uses the island demand curve when the origin is an island" do
       Market.find_by!(name: "Micronesia").update!(is_national_capital: true)
 

@@ -13,7 +13,7 @@ class GameData::InputterTest < ActiveSupport::TestCase
       "Income" => 40000,
       "isNationalCapital" => "yes",
       "isIsland" => "yes",
-      "language" => "Nauruan",
+      "Language" => "Nauruan",
     }
 
     GameData::Inputter.send(:create_or_update_market, data_point)
@@ -39,7 +39,7 @@ class GameData::InputterTest < ActiveSupport::TestCase
       "Income" => 100001,
       "isNationalCapital" => "no",
       "isIsland" => "no",
-      "language" => "English",
+      "Language" => "English",
     }
 
     GameData::Inputter.send(:create_or_update_market, data_point)

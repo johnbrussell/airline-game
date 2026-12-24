@@ -1,8 +1,8 @@
 require "rails_helper"
 
 RSpec.describe Demandable do
-  airport1 = Airport.new(market: Market.new(country: "United States", language: "English"))
-  airport2 = Airport.new(market: Market.new(country: "United States", language: "American"))
+  airport1 = Airport.new(market: Market.new(country: "United States", language: "English", income: 1))
+  airport2 = Airport.new(market: Market.new(country: "United States", language: "American", income: 2))
   airport3 = Airport.new(market: Market.new(country: "Canada", country_group: "Empire of Canada", language: "English"))
   airport4 = Airport.new(market: Market.new(country: "Not Canada", country_group: "Empire of Canada"))
 
@@ -42,6 +42,20 @@ RSpec.describe Demandable do
 
       expect(subject.send(:flight_distance)).to eq 200
       expect(subject.instance_variable_get(:@flight_distance)).to eq 200
+    end
+  end
+
+  context "relative_income" do
+    it "is the ratio of the destination income to the origin when the destination income is lower" do
+      subject = TestClass.new(airport2, airport1, Date.today)
+
+      expect(subject.send(:relative_income)).to eq 0.5
+    end
+
+    it "is the ratio of the destination income to the origin when the destination income is higher" do
+      subject = TestClass.new(airport1, airport2, Date.today)
+
+      expect(subject.send(:relative_income)).to eq 2
     end
   end
 
