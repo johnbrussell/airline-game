@@ -50,6 +50,10 @@ class Calculation::ResidentDemand
       end
     end
 
+    def language_multiplier
+      same_language? ? 1 : 1/3.0
+    end
+
     def leisure_demand_curve
       @leisure_demand_curve ||= Calculation::DemandCurve.new(:leisure)
     end
@@ -68,7 +72,7 @@ class Calculation::ResidentDemand
       if origin_market == destination_market || between_rival_countries?
         0
       else
-        market_population / 100.0 * distance_demand(type) * border_multiplier * island_multipler
+        market_population / 100.0 * distance_demand(type) * border_multiplier * language_multiplier * island_multipler
       end
     end
 end
