@@ -1,6 +1,8 @@
 class Calculation::TouristDemand
   include Populatable
 
+  TOURIST_INCOME_BASELINE = 70000.0
+
   def demand
     if origin_market == destination_market || between_rival_countries?
       0
@@ -34,7 +36,7 @@ class Calculation::TouristDemand
     end
 
     def income_multiplier
-      [1, relative_income].max
+      destination_market.income / TOURIST_INCOME_BASELINE
     end
 
     def language_multiplier
