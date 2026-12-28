@@ -24,6 +24,14 @@ class Calculation::MarketDollars
     government_dollars
   end
 
+  def island_component
+    if market.is_island?
+      (percent_of_income_spent_on_travel_island - PERCENT_INCOME_SPENT_ON_TRAVEL) / 100.0
+    else
+      0
+    end
+  end
+
   def leisure
     income_spent_on_leisure_travel
   end

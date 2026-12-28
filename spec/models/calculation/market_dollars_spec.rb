@@ -61,6 +61,30 @@ RSpec.describe Calculation::MarketDollars do
     end
   end
 
+  context "island_component" do
+    it "calculates correctly for small islands" do
+      expect(Calculation::MarketPopulation).to receive(:new).with(island_airport.market, date).and_return(market_population_calculator)
+
+      subject = described_class.new(island_airport, date)
+
+      assert_in_epsilon subject.island_component, 0.09, 0.00001
+    end
+
+    it "calculates correctly for large islands" do
+      expect(Calculation::MarketPopulation).to receive(:new).with(island_airport.market, date).and_return(market_population_calculator_large_island)
+
+      subject = described_class.new(island_airport, date)
+
+      assert_in_epsilon subject.island_component, 0.02, 0.00001
+    end
+
+    it "calculates correctly for mainland" do
+      subject = described_class.new(mainland_airport, date)
+
+      expect(subject.island_component).to eq 0
+    end
+  end
+
   context "leisure" do
     it "calculates correctly" do
       expect(Calculation::MarketPopulation).to receive(:new).with(mainland_airport.market, date).and_return(market_population_calculator)
