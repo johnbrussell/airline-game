@@ -190,7 +190,7 @@ RSpec.describe Calculation::ResidentDemand do
       kosrae = Market.find_by!(name: "Kosrae")
 
       actual = Calculation::ResidentDemand.new(pohnpei.airports.first, kosrae.airports.first, Date.today).business_demand
-      expected = Calculation::DemandCurve.new(:business).relative_demand_island(Calculation::Distance.between_airports(pohnpei.airports.first, kosrae.airports.first)) / 100.0 * kosrae.populations.first.population
+      expected = Calculation::DemandCurve.new(:business).relative_demand_island(Calculation::Distance.between_airports(pohnpei.airports.first, kosrae.airports.first)) / 100.0 * kosrae.populations.first.population * 2
 
       assert_in_epsilon actual, expected, 0.000001
     end
@@ -202,7 +202,7 @@ RSpec.describe Calculation::ResidentDemand do
       IslandException.create!(market_one: "Pohnpei", market_two: "Kosrae")
 
       actual = Calculation::ResidentDemand.new(pohnpei.airports.first, kosrae.airports.first, Date.today).business_demand
-      expected = Calculation::DemandCurve.new(:business).relative_demand(Calculation::Distance.between_airports(pohnpei.airports.first, kosrae.airports.first)) / 100.0 * kosrae.populations.first.population / 2.0
+      expected = Calculation::DemandCurve.new(:business).relative_demand(Calculation::Distance.between_airports(pohnpei.airports.first, kosrae.airports.first)) / 100.0 * kosrae.populations.first.population / 2.0 * 2
 
       assert_in_epsilon actual, expected, 0.000001
     end
@@ -212,7 +212,7 @@ RSpec.describe Calculation::ResidentDemand do
       yap = Market.find_by!(name: "Yap")
 
       actual = Calculation::ResidentDemand.new(pohnpei.airports.first, yap.airports.last, Date.today).leisure_demand
-      expected = Calculation::DemandCurve.new(:leisure).relative_demand_island(Calculation::Distance.between_airports(pohnpei.airports.first, yap.airports.last)) / 100.0 * yap.populations.first.population
+      expected = Calculation::DemandCurve.new(:leisure).relative_demand_island(Calculation::Distance.between_airports(pohnpei.airports.first, yap.airports.last)) / 100.0 * yap.populations.first.population * 2
 
       assert_in_epsilon actual, expected, 0.000001
     end
@@ -224,7 +224,7 @@ RSpec.describe Calculation::ResidentDemand do
       IslandException.create!(market_one: "Pohnpei", market_two: "Yap")
 
       actual = Calculation::ResidentDemand.new(pohnpei.airports.first, yap.airports.last, Date.today).leisure_demand
-      expected = Calculation::DemandCurve.new(:leisure).relative_demand(Calculation::Distance.between_airports(pohnpei.airports.first, yap.airports.last)) / 100.0 * yap.populations.first.population / 2.0
+      expected = Calculation::DemandCurve.new(:leisure).relative_demand(Calculation::Distance.between_airports(pohnpei.airports.first, yap.airports.last)) / 100.0 * yap.populations.first.population / 2.0 * 2
 
       assert_in_epsilon actual, expected, 0.000001
     end
@@ -236,7 +236,7 @@ RSpec.describe Calculation::ResidentDemand do
       kosrae = Market.find_by!(name: "Kosrae")
 
       actual = Calculation::ResidentDemand.new(pohnpei.airports.first, kosrae.airports.first, Date.today).business_demand
-      expected = Calculation::DemandCurve.new(:business).relative_demand_island(Calculation::Distance.between_airports(pohnpei.airports.first, kosrae.airports.first)) / 100.0 * kosrae.populations.first.population / 2.0
+      expected = Calculation::DemandCurve.new(:business).relative_demand_island(Calculation::Distance.between_airports(pohnpei.airports.first, kosrae.airports.first)) / 100.0 * kosrae.populations.first.population / 2.0 * 2
 
       assert_in_epsilon actual, expected, 0.000001
     end
@@ -248,7 +248,7 @@ RSpec.describe Calculation::ResidentDemand do
       yap = Market.find_by!(name: "Yap")
 
       actual = Calculation::ResidentDemand.new(pohnpei.airports.first, yap.airports.last, Date.today).leisure_demand
-      expected = Calculation::DemandCurve.new(:leisure).relative_demand_island(Calculation::Distance.between_airports(pohnpei.airports.first, yap.airports.last)) / 100.0 * yap.populations.first.population / 2.0
+      expected = Calculation::DemandCurve.new(:leisure).relative_demand_island(Calculation::Distance.between_airports(pohnpei.airports.first, yap.airports.last)) / 100.0 * yap.populations.first.population / 2.0 * 2
 
       assert_in_epsilon actual, expected, 0.000001
     end
@@ -261,10 +261,10 @@ RSpec.describe Calculation::ResidentDemand do
       yap = Market.find_by!(name: "Yap")
 
       actual_business = Calculation::ResidentDemand.new(pohnpei.airports.first, kosrae.airports.first, Date.today).business_demand
-      expected_business = kosrae.populations.first.population / 2.0
+      expected_business = kosrae.populations.first.population / 2.0 * 2
 
       actual_leisure = Calculation::ResidentDemand.new(pohnpei.airports.first, yap.airports.last, Date.today).leisure_demand
-      expected_leisure = yap.populations.first.population / 2.0
+      expected_leisure = yap.populations.first.population / 2.0 * 2
 
       assert actual_business == expected_business
       assert actual_leisure == expected_leisure
@@ -277,7 +277,7 @@ RSpec.describe Calculation::ResidentDemand do
       kosrae = Market.find_by!(name: "Kosrae")
 
       actual = Calculation::ResidentDemand.new(pohnpei.airports.first, kosrae.airports.first, Date.today).business_demand
-      expected = Calculation::DemandCurve.new(:business).relative_demand_island(Calculation::Distance.between_airports(pohnpei.airports.first, kosrae.airports.first)) / 100.0 * kosrae.populations.first.population / 12.0
+      expected = Calculation::DemandCurve.new(:business).relative_demand_island(Calculation::Distance.between_airports(pohnpei.airports.first, kosrae.airports.first)) / 100.0 * kosrae.populations.first.population / 6.0
 
       assert_in_epsilon actual, expected, 0.000001
     end
@@ -289,7 +289,7 @@ RSpec.describe Calculation::ResidentDemand do
       kosrae = Market.find_by!(name: "Kosrae")
 
       actual = Calculation::ResidentDemand.new(pohnpei.airports.first, kosrae.airports.first, Date.today).business_demand
-      expected = Calculation::DemandCurve.new(:business).relative_demand_island(Calculation::Distance.between_airports(pohnpei.airports.first, kosrae.airports.first)) / 100.0 * kosrae.populations.first.population / 12.0 * 9
+      expected = Calculation::DemandCurve.new(:business).relative_demand_island(Calculation::Distance.between_airports(pohnpei.airports.first, kosrae.airports.first)) / 100.0 * kosrae.populations.first.population / 6.0 * 9
 
       assert_in_epsilon actual, expected, 0.000001
     end
@@ -301,7 +301,7 @@ RSpec.describe Calculation::ResidentDemand do
       yap = Market.find_by!(name: "Yap")
 
       actual = Calculation::ResidentDemand.new(pohnpei.airports.first, yap.airports.last, Date.today).leisure_demand
-      expected = Calculation::DemandCurve.new(:leisure).relative_demand_island(Calculation::Distance.between_airports(pohnpei.airports.first, yap.airports.last)) / 100.0 * yap.populations.first.population / 12.0
+      expected = Calculation::DemandCurve.new(:leisure).relative_demand_island(Calculation::Distance.between_airports(pohnpei.airports.first, yap.airports.last)) / 100.0 * yap.populations.first.population / 6.0
 
       assert_in_epsilon actual, expected, 0.000001
     end
@@ -313,7 +313,7 @@ RSpec.describe Calculation::ResidentDemand do
       yap = Market.find_by!(name: "Yap")
 
       actual = Calculation::ResidentDemand.new(pohnpei.airports.first, yap.airports.last, Date.today).leisure_demand
-      expected = Calculation::DemandCurve.new(:leisure).relative_demand_island(Calculation::Distance.between_airports(pohnpei.airports.first, yap.airports.last)) / 100.0 * yap.populations.first.population / 12.0 * 9
+      expected = Calculation::DemandCurve.new(:leisure).relative_demand_island(Calculation::Distance.between_airports(pohnpei.airports.first, yap.airports.last)) / 100.0 * yap.populations.first.population / 6.0 * 9
 
       assert_in_epsilon actual, expected, 0.000001
     end
@@ -326,10 +326,10 @@ RSpec.describe Calculation::ResidentDemand do
       yap = Market.find_by!(name: "Yap")
 
       actual_business = Calculation::ResidentDemand.new(pohnpei.airports.first, kosrae.airports.first, Date.today).business_demand
-      expected_business = 1000 / 8.0
+      expected_business = 1000 / 4.0
 
       actual_leisure = Calculation::ResidentDemand.new(pohnpei.airports.first, yap.airports.last, Date.today).leisure_demand
-      expected_leisure = yap.populations.first.population / 8.0
+      expected_leisure = yap.populations.first.population / 4.0
 
       assert actual_business == expected_business
       assert actual_leisure == expected_leisure
@@ -343,10 +343,10 @@ RSpec.describe Calculation::ResidentDemand do
       yap = Market.find_by!(name: "Yap")
 
       actual_business = Calculation::ResidentDemand.new(pohnpei.airports.first, kosrae.airports.first, Date.today).business_demand
-      expected_business = 1000 / 8.0 * 3
+      expected_business = 1000 / 4.0 * 3
 
       actual_leisure = Calculation::ResidentDemand.new(pohnpei.airports.first, yap.airports.last, Date.today).leisure_demand
-      expected_leisure = yap.populations.first.population / 8.0 * 3
+      expected_leisure = yap.populations.first.population / 4.0 * 3
 
       assert actual_business == expected_business
       assert actual_leisure == expected_leisure
@@ -360,10 +360,10 @@ RSpec.describe Calculation::ResidentDemand do
       yap = Market.find_by!(name: "Yap")
 
       actual_business = Calculation::ResidentDemand.new(pohnpei.airports.first, kosrae.airports.first, Date.today).business_demand
-      expected_business = 1000 / 6.0
+      expected_business = 1000 / 3.0
 
       actual_leisure = Calculation::ResidentDemand.new(pohnpei.airports.first, yap.airports.last, Date.today).leisure_demand
-      expected_leisure = yap.populations.first.population / 6.0
+      expected_leisure = yap.populations.first.population / 3.0
 
       assert actual_business == expected_business
       assert actual_leisure == expected_leisure
@@ -377,10 +377,10 @@ RSpec.describe Calculation::ResidentDemand do
       yap = Market.find_by!(name: "Yap")
 
       actual_business = Calculation::ResidentDemand.new(pohnpei.airports.first, kosrae.airports.first, Date.today).business_demand
-      expected_business = 1000 / 4.0
+      expected_business = 1000 / 2.0
 
       actual_leisure = Calculation::ResidentDemand.new(pohnpei.airports.first, yap.airports.last, Date.today).leisure_demand
-      expected_leisure = yap.populations.first.population / 4.0
+      expected_leisure = yap.populations.first.population / 2.0
 
       assert actual_business == expected_business
       assert actual_leisure == expected_leisure

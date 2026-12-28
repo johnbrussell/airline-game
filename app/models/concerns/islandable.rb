@@ -6,7 +6,7 @@ module Islandable
   private
 
     def island_multipler
-      island_to_island? ? 1 : 1/2.0
+      island_to_island? ? 2.0 : 1.0
     end
 
     def island_to_island?
