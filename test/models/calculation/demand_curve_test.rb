@@ -71,6 +71,12 @@ class Calculation::DemandCurveTest < ActiveSupport::TestCase
     assert 100 < subject.relative_demand_island(distance)
   end
 
+  test "demand does not exceed 1000 for an island business trip" do
+    subject = business_subject
+
+    assert 1000 > subject.relative_demand_island(1)
+  end
+
   test "demand is less than 100 for an island business trip of more than SHORT_THRESHOLD_DISTANCE" do
     distance = Calculation::DemandCurve::SHORT_THRESHOLD_DISTANCES.fetch(:business) + 1
     subject = business_subject
@@ -144,6 +150,12 @@ class Calculation::DemandCurveTest < ActiveSupport::TestCase
     subject = leisure_subject
 
     assert 100 < subject.relative_demand_island(distance)
+  end
+
+  test "demand does not exceed 1000 for an island leisure trip" do
+    subject = leisure_subject
+
+    assert 1000 > subject.relative_demand_island(1)
   end
 
   test "demand is less than 100 for an island leisure trip of more than SHORT_THRESHOLD_DISTANCE" do

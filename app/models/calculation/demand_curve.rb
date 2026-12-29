@@ -4,6 +4,7 @@ class Calculation::DemandCurve
   SHORT_SIGNIFICANCES = { :business => 10 ** -3, :leisure => 10 ** -6 }
   SHORT_THRESHOLD_DISTANCES = { :business => 275, :leisure => 400 }
   LONG_THRESHOLD_DISTANCES = { :business => 400, :leisure => 600 }
+  MAX_ISOLATION_DEMAND_BOOST = 10
 
   def initialize(curve_type)
     @curve_type = curve_type
@@ -23,6 +24,7 @@ class Calculation::DemandCurve
     [
       (short_threshold_distance / distance.to_f) ** 2,
       short_threshold_distance / distance.to_f,
+      (distance * 10) / short_threshold_distance * (MAX_ISOLATION_DEMAND_BOOST - 1) + 1,
     ].min * 100
   end
 
