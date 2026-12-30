@@ -26,10 +26,26 @@ class Calculation::GovernmentDemand
     end
 
     def distance_demand
+      if domestic?
+        distance_demand_domestic
+      else
+        distance_demand_international
+      end
+    end
+
+    def distance_demand_domestic
       if origin_market.is_island && !island_exception_exists?
         demand_curve.relative_flat_demand_isolated(flight_distance)
       else
         demand_curve.relative_flat_demand(flight_distance)
+      end
+    end
+
+    def distance_demand_international
+      if origin_market.is_island && !island_exception_exists?
+        demand_curve.relative_demand_declining_isolated(flight_distance)
+      else
+        demand_curve.relative_demand(flight_distance)
       end
     end
 
