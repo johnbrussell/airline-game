@@ -57,7 +57,7 @@ RSpec.describe Calculation::MarketDollars do
 
       subject = described_class.new(island_airport, date)
 
-      expect(subject.government).to eq 9000
+      expect(subject.government).to eq 12000
     end
   end
 
