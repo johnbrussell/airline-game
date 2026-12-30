@@ -12,14 +12,6 @@ class Calculation::ResidentDemand
 
   private
 
-    def border_multiplier
-      if origin_market.is_island && !island_exception_exists?
-        island_border_multiplier
-      else
-        mainland_border_multiplier
-      end
-    end
-
     def business_demand_curve
       @business_demand_curve ||= Calculation::DemandCurve.new(:business)
     end
@@ -29,14 +21,6 @@ class Calculation::ResidentDemand
         business_demand_curve
       elsif type == :leisure
         leisure_demand_curve
-      end
-    end
-
-    def distance_demand(type)
-      if origin_market.is_island && !island_exception_exists?
-        demand_curve(type).relative_demand_island(flight_distance)
-      else
-        demand_curve(type).relative_demand(flight_distance)
       end
     end
 
@@ -76,7 +60,15 @@ class Calculation::ResidentDemand
       if origin_market == destination_market || between_rival_countries?
         0
       else
-        market_population / 100.0 * distance_demand(type) * border_multiplier * language_multiplier * income_multiplier * island_multipler
+        (1 - percent_of_demand_from_isolation_surplus) * raw_demand_base(type) + percent_of_demand_from_isolation_surplus * raw_demand_island(type)
       end
+    end
+
+    def raw_demand_base(type)
+      market_population / 100.0 * demand_curve(type).relative_demand(flight_distance) * mainland_border_multiplier * language_multiplier * income_multiplier
+    end
+
+    def raw_demand_island(type)
+      market_population / 100.0 * demand_curve(type).relative_demand_island(flight_distance) * island_border_multiplier * language_multiplier * income_multiplier * island_multipler
     end
 end
