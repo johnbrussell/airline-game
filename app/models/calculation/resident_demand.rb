@@ -32,7 +32,7 @@ class Calculation::ResidentDemand
       if domestic?
         1
       elsif same_country_group?
-        3/4.0
+        1/2.0
       else
         1/12.0
       end
@@ -54,7 +54,7 @@ class Calculation::ResidentDemand
       if domestic?
         1
       elsif same_country_group?
-        3/4.0
+        1/2.0
       else
         1/4.0
       end

@@ -309,7 +309,7 @@ RSpec.describe Calculation::ResidentDemand do
       actual = Calculation::ResidentDemand.new(pohnpei.airports.first, kosrae.airports.first, Date.today).business_demand
       expected_isolation = Calculation::DemandCurve.new(:business).relative_demand_island(Calculation::Distance.between_airports(pohnpei.airports.first, kosrae.airports.first)) / 100.0 * kosrae.populations.first.population / 6.0 * 9
       expected_base = Calculation::DemandCurve.new(:business).relative_demand(Calculation::Distance.between_airports(pohnpei.airports.first, kosrae.airports.first)) / 100.0 * kosrae.populations.first.population / 6.0 * 9 / 2.0
-      expected = (expected_base + expected_isolation) / 2.0
+      expected = (expected_base + expected_isolation) / 3.0
 
       assert_in_epsilon actual, expected, 0.000001
     end
@@ -339,7 +339,7 @@ RSpec.describe Calculation::ResidentDemand do
       actual = Calculation::ResidentDemand.new(pohnpei.airports.first, yap.airports.last, Date.today).leisure_demand
       expected_isolation = Calculation::DemandCurve.new(:leisure).relative_demand_island(Calculation::Distance.between_airports(pohnpei.airports.first, yap.airports.last)) / 100.0 * yap.populations.first.population / 6.0 * 9
       expected_base = Calculation::DemandCurve.new(:leisure).relative_demand(Calculation::Distance.between_airports(pohnpei.airports.first, yap.airports.last)) / 100.0 * yap.populations.first.population / 6.0 * 9 / 2.0
-      expected = (expected_base + expected_isolation) / 2.0
+      expected = (expected_base + expected_isolation) / 3.0
 
       assert_in_epsilon actual, expected, 0.000001
     end
@@ -369,10 +369,10 @@ RSpec.describe Calculation::ResidentDemand do
       yap = Market.find_by!(name: "Yap")
 
       actual_business = Calculation::ResidentDemand.new(pohnpei.airports.first, kosrae.airports.first, Date.today).business_demand
-      expected_business = 1000 / 4.0 * 3
+      expected_business = 1000 / 2.0
 
       actual_leisure = Calculation::ResidentDemand.new(pohnpei.airports.first, yap.airports.last, Date.today).leisure_demand
-      expected_leisure = yap.populations.first.population / 4.0 * 3
+      expected_leisure = yap.populations.first.population / 2.0
 
       assert actual_business == expected_business
       assert actual_leisure == expected_leisure
