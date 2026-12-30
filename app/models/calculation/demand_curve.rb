@@ -3,7 +3,7 @@ class Calculation::DemandCurve
   SHORT_EXPONENTS = { :business => 2, :leisure => 3 }
   SHORT_SIGNIFICANCES = { :business => 10 ** -3, :leisure => 10 ** -6 }
   SHORT_THRESHOLD_DISTANCES = { :business => 275, :leisure => 400 }
-  LONG_THRESHOLD_DISTANCES = { :business => 400, :leisure => 600 }
+  LONG_THRESHOLD_DISTANCES = { :business => 500, :leisure => 750 }
   MAX_ISOLATION_DEMAND_BOOST = 10
 
   def initialize(curve_type)
