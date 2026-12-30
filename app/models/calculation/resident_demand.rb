@@ -34,7 +34,7 @@ class Calculation::ResidentDemand
       elsif same_country_group?
         1/2.0
       else
-        1/12.0
+        1/33.0
       end
     end
 
@@ -56,7 +56,7 @@ class Calculation::ResidentDemand
       elsif same_country_group?
         1/2.0
       else
-        1/4.0
+        1/10.0
       end
     end
 
