@@ -20,6 +20,13 @@ class Calculation::DemandCurve
     end
   end
 
+  def relative_demand_declining_isolated(distance)
+    [
+      long(distance),
+      relative_flat_demand_isolated(distance)
+    ].min
+  end
+
   def relative_demand_island(distance)
     [
       (short_threshold_distance / distance.to_f) ** 2,

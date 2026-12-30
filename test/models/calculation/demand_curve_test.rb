@@ -123,11 +123,27 @@ class Calculation::DemandCurveTest < ActiveSupport::TestCase
     assert_in_delta(subject.relative_flat_demand_isolated(distance), expected, delta)
   end
 
+  test "declining demand is 100 for an isolated business trip of shorter than SHORT_THRESHOLD_DISTANCE" do
+    distance = Calculation::DemandCurve::SHORT_THRESHOLD_DISTANCES.fetch(:business) / 2
+    subject = business_subject
+    expected = 100
+    delta = 0.001
+
+    assert_in_delta(subject.relative_demand_declining_isolated(distance), expected, delta)
+  end
+
   test "demand is less than 100 for an isolated business trip of much shorter than SHORT_THRESHOLD_DISTANCE" do
     distance = Calculation::DemandCurve::SHORT_THRESHOLD_DISTANCES.fetch(:business) / 20
     subject = business_subject
 
     assert 100 > subject.relative_flat_demand_isolated(distance)
+  end
+
+  test "declining demand is less than 100 for an isolated business trip of much shorter than SHORT_THRESHOLD_DISTANCE" do
+    distance = Calculation::DemandCurve::SHORT_THRESHOLD_DISTANCES.fetch(:business) / 20
+    subject = business_subject
+
+    assert 100 > subject.relative_demand_declining_isolated(distance)
   end
 
   test "demand does not exceed 1000 for an island business trip" do
@@ -151,6 +167,22 @@ class Calculation::DemandCurveTest < ActiveSupport::TestCase
     delta = 0.001
 
     assert_in_delta(subject.relative_flat_demand_isolated(distance), expected, delta)
+  end
+
+  test "declining demand is 100 for an island business trip of less than LONG_THRESHOLD_DISTANCE" do
+    distance = Calculation::DemandCurve::LONG_THRESHOLD_DISTANCES.fetch(:business) - 1
+    subject = business_subject
+    expected = 100
+    delta = 0.001
+
+    assert_in_delta(subject.relative_demand_declining_isolated(distance), expected, delta)
+  end
+
+  test "declining demand is 100 for an island business trip of more than LONG_THRESHOLD_DISTANCE" do
+    distance = Calculation::DemandCurve::LONG_THRESHOLD_DISTANCES.fetch(:business) + 1
+    subject = business_subject
+
+    assert 100 > subject.relative_demand_declining_isolated(distance)
   end
 
   test "demand is zero for a leisure trip of zero miles" do
@@ -229,11 +261,27 @@ class Calculation::DemandCurveTest < ActiveSupport::TestCase
     assert_in_delta(subject.relative_flat_demand_isolated(distance), expected, delta)
   end
 
+  test "declining demand is 100 for an isolated leisure trip of shorter than SHORT_THRESHOLD_DISTANCE" do
+    distance = Calculation::DemandCurve::SHORT_THRESHOLD_DISTANCES.fetch(:leisure) / 2
+    subject = leisure_subject
+    expected = 100
+    delta = 0.001
+
+    assert_in_delta(subject.relative_demand_declining_isolated(distance), expected, delta)
+  end
+
   test "flat demand is less than 100 for an isolated leisure trip of much shorter than SHORT_THRESHOLD_DISTANCE" do
     distance = Calculation::DemandCurve::SHORT_THRESHOLD_DISTANCES.fetch(:leisure) / 20
     subject = leisure_subject
 
     assert 100 > subject.relative_flat_demand_isolated(distance)
+  end
+
+  test "declining demand is less than 100 for an isolated leisure trip of much shorter than SHORT_THRESHOLD_DISTANCE" do
+    distance = Calculation::DemandCurve::SHORT_THRESHOLD_DISTANCES.fetch(:leisure) / 20
+    subject = leisure_subject
+
+    assert 100 > subject.relative_demand_declining_isolated(distance)
   end
 
   test "demand does not exceed 1000 for an island leisure trip" do
@@ -257,5 +305,21 @@ class Calculation::DemandCurveTest < ActiveSupport::TestCase
     delta = 0.001
 
     assert_in_delta(subject.relative_flat_demand_isolated(distance), expected, delta)
+  end
+
+  test "isolated declining demand is 100 for a leisure trip of shorter than LONG_THRESHOLD_DISTANCE" do
+    distance = Calculation::DemandCurve::LONG_THRESHOLD_DISTANCES.fetch(:leisure) - 1
+    subject = leisure_subject
+    expected = 100
+    delta = 0.001
+
+    assert_in_delta(subject.relative_demand_declining_isolated(distance), expected, delta)
+  end
+
+  test "isolated declining demand is less than 100 for a leisure trip of more than LONG_THRESHOLD_DISTANCE" do
+    distance = Calculation::DemandCurve::LONG_THRESHOLD_DISTANCES.fetch(:leisure) + 1
+    subject = leisure_subject
+
+    assert subject.relative_demand_declining_isolated(distance) < 100
   end
 end
