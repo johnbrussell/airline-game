@@ -164,14 +164,14 @@ RSpec.describe Calculation::TouristDemand do
       expect(actual).to eq expected
     end
 
-    it "is reduced by a factor of 3 when the destination is international" do
+    it "is reduced by a factor of 4 when the destination is international" do
       Market.find_by!(name: "Yap").update!(country: "Federated States of Micronesia", country_group: "Federated States of Micronesia")
 
       pohnpei = Market.find_by!(name: "Pohnpei")
       yap = Market.find_by!(name: "Yap")
 
       actual = Calculation::TouristDemand.new(pohnpei.airports.first, yap.airports.last, Date.today).demand
-      expected = yap.populations.first.population / 3.0
+      expected = yap.populations.first.population / 4.0
 
       expect(actual).to eq expected
     end
