@@ -36,8 +36,11 @@ class Calculation::DemandCurve
     end
   end
 
-  def relative_flat_demand_isolated
-    moderate
+  def relative_flat_demand_isolated(distance)
+    [
+      moderate / 100.0,
+      (distance * 10) / short_threshold_distance,
+    ].min * 100
   end
 
   private

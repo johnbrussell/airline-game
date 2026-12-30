@@ -28,7 +28,7 @@ class Calculation::GovernmentDemand
 
     def distance_demand
       if origin_market.is_island && !island_exception_exists?
-        demand_curve.relative_flat_demand_isolated
+        demand_curve.relative_flat_demand_isolated(flight_distance)
       else
         demand_curve.relative_flat_demand(flight_distance)
       end
