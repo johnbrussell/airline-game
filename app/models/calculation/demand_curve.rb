@@ -1,11 +1,10 @@
 class Calculation::DemandCurve
-  PERCENT_ISLAND_NORMAL = Calculation::MarketDollars::PERCENT_INCOME_SPENT_ON_TRAVEL.to_f / \
-    (Calculation::MarketDollars::PERCENT_INCOME_SPENT_ON_TRAVEL + Calculation::MarketDollars::PERCENT_INCOME_SPENT_ON_TRAVEL_ISLAND_MAX)
   SHORT_CONSTANTS = { :business => 1.3223140496, :leisure => 1.5625 }
   SHORT_EXPONENTS = { :business => 2, :leisure => 3 }
   SHORT_SIGNIFICANCES = { :business => 10 ** -3, :leisure => 10 ** -6 }
   SHORT_THRESHOLD_DISTANCES = { :business => 275, :leisure => 400 }
-  LONG_THRESHOLD_DISTANCES = { :business => 400, :leisure => 600 }
+  LONG_THRESHOLD_DISTANCES = { :business => 500, :leisure => 750 }
+  MAX_ISOLATION_DEMAND_BOOST = 10
 
   def initialize(curve_type)
     @curve_type = curve_type
@@ -21,8 +20,34 @@ class Calculation::DemandCurve
     end
   end
 
+  def relative_demand_declining_isolated(distance)
+    [
+      long(distance),
+      relative_flat_demand_isolated(distance)
+    ].min
+  end
+
   def relative_demand_island(distance)
-    (1 - PERCENT_ISLAND_NORMAL) * relative_demand_island_additional_travel(distance) + PERCENT_ISLAND_NORMAL * relative_demand(distance)
+    [
+      (short_threshold_distance / distance.to_f) ** 2,
+      short_threshold_distance / distance.to_f,
+      (distance * 10) / short_threshold_distance * (MAX_ISOLATION_DEMAND_BOOST - 1) + 1,
+    ].min * 100
+  end
+
+  def relative_flat_demand(distance)
+    if distance < short_threshold_distance
+      short(distance)
+    else
+      moderate
+    end
+  end
+
+  def relative_flat_demand_isolated(distance)
+    [
+      moderate / 100.0,
+      (distance * 10) / short_threshold_distance,
+    ].min * 100
   end
 
   private
@@ -37,13 +62,6 @@ class Calculation::DemandCurve
 
     def moderate
       100
-    end
-
-    def relative_demand_island_additional_travel(distance)
-      [
-        (short_threshold_distance / distance) ** 2,
-        short_threshold_distance / distance,
-      ].min * 100
     end
 
     def short(distance)

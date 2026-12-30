@@ -1,7 +1,7 @@
 class Calculation::MarketDollars
   DOLLARS_PER_GOVERNMENT_WORKER = 600
-  DOLLARS_PER_GOVERNMENT_WORKER_ISLAND = DOLLARS_PER_GOVERNMENT_WORKER * 1.5
-  DOLLARS_PER_TOURIST = 450
+  DOLLARS_PER_GOVERNMENT_WORKER_ISLAND = DOLLARS_PER_GOVERNMENT_WORKER * 2
+  DOLLARS_PER_TOURIST = 350
   DOLLARS_PER_TOURIST_ISLAND = DOLLARS_PER_TOURIST * 1.5
   PERCENT_INCOME_SPENT_ON_TRAVEL = 1
   PERCENT_INCOME_SPENT_ON_TRAVEL_ISLAND_MAX = 10
@@ -22,6 +22,14 @@ class Calculation::MarketDollars
 
   def government
     government_dollars
+  end
+
+  def island_component
+    if market.is_island?
+      (percent_of_income_spent_on_travel_island - PERCENT_INCOME_SPENT_ON_TRAVEL) / 100.0
+    else
+      0
+    end
   end
 
   def leisure

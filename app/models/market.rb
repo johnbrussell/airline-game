@@ -14,6 +14,10 @@ class Market < ApplicationRecord
   has_many :tourists, class_name: "Tourists"
   has_many :airports
 
+  def isolation_demand(date)
+    Calculation::MarketDollars.new(airports.first, date, self).island_component
+  end
+
   def shared_catchment
     100 - airports.map(&:exclusive_catchment).sum
   end

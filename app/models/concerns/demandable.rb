@@ -43,8 +43,20 @@ module Demandable
       @island_exception_exists
     end
 
+    def isolation_demand
+      @isolation_demand ||= origin_market.isolation_demand(@current_date)
+    end
+
     def origin_market
       @origin_market ||= @origin.market
+    end
+
+    def percent_of_demand_from_isolation_surplus
+      if island_exception_exists?
+        0
+      else
+        isolation_demand / (isolation_demand + 0.01).to_f
+      end
     end
 
     def relative_income
