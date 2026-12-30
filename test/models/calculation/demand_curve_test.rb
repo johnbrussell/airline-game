@@ -20,6 +20,14 @@ class Calculation::DemandCurveTest < ActiveSupport::TestCase
     assert subject.relative_demand(distance) < 100
   end
 
+  test "flat demand is between 0 and 100 for a business trip between zero and SHORT_THRESHOLD_DISTANCE miles" do
+    distance = Calculation::DemandCurve::SHORT_THRESHOLD_DISTANCES.fetch(:business) / 2
+    subject = business_subject
+
+    assert 0 < subject.relative_flat_demand(distance)
+    assert subject.relative_flat_demand(distance) < 100
+  end
+
   test "demand is closer to zero for a short business trip than to 100 for a long business trip less than SHORT_THRESHOLD_DISTANCE" do
     distance_delta = Calculation::DemandCurve::SHORT_THRESHOLD_DISTANCES.fetch(:business) / 100
     short_subject = business_subject
@@ -40,6 +48,15 @@ class Calculation::DemandCurveTest < ActiveSupport::TestCase
     assert_in_delta(subject.relative_demand(distance), expected, delta)
   end
 
+  test "flat demand is 100 for a business trip of SHORT_THRESHOLD_DISTANCE" do
+    distance = Calculation::DemandCurve::SHORT_THRESHOLD_DISTANCES.fetch(:business)
+    subject = business_subject
+    expected = 100
+    delta = 0.001
+
+    assert_in_delta(subject.relative_flat_demand(distance), expected, delta)
+  end
+
   test "demand is 100 for a business trip between SHORT_THRESHOLD_DISTANCE and LONG_THRESHOLD_DISTANCE" do
     distance = (Calculation::DemandCurve::SHORT_THRESHOLD_DISTANCES.fetch(:business) + Calculation::DemandCurve::LONG_THRESHOLD_DISTANCES.fetch(:business)) / 2
     subject = business_subject
@@ -47,6 +64,15 @@ class Calculation::DemandCurveTest < ActiveSupport::TestCase
     delta = 0.001
 
     assert_in_delta(subject.relative_demand(distance), expected, delta)
+  end
+
+  test "flat demand is 100 for a business trip between SHORT_THRESHOLD_DISTANCE and LONG_THRESHOLD_DISTANCE" do
+    distance = (Calculation::DemandCurve::SHORT_THRESHOLD_DISTANCES.fetch(:business) + Calculation::DemandCurve::LONG_THRESHOLD_DISTANCES.fetch(:business)) / 2
+    subject = business_subject
+    expected = 100
+    delta = 0.001
+
+    assert_in_delta(subject.relative_flat_demand(distance), expected, delta)
   end
 
   test "demand is between 0 and 100 for a business trip longer than LONG_THRESHOLD_DISTANCE" do
@@ -57,11 +83,28 @@ class Calculation::DemandCurveTest < ActiveSupport::TestCase
     assert subject.relative_demand(distance) < 100
   end
 
+  test "flat demand is 100 for a business trip longer than LONG_THRESHOLD_DISTANCE" do
+    distance = Calculation::DemandCurve::LONG_THRESHOLD_DISTANCES.fetch(:business) + 1
+    subject = business_subject
+    expected = 100
+    delta = 0.001
+
+    assert_in_delta(subject.relative_flat_demand(distance), expected, delta)
+  end
+
   test "demand is between 0 and 100 for a business trip of half of the earth's circumference" do
     subject = business_subject
 
     assert 0 < subject.relative_demand(12500)
     assert subject.relative_demand(12500) < 100
+  end
+
+  test "flat demand is between 0 and 100 for a business trip of half of the earth's circumference" do
+    subject = business_subject
+    expected = 100
+    delta = 0.001
+
+    assert_in_delta(subject.relative_flat_demand(12500), expected, delta)
   end
 
   test "demand is greater than 100 for an island business trip of shorter than SHORT_THRESHOLD_DISTANCE" do
@@ -164,5 +207,13 @@ class Calculation::DemandCurveTest < ActiveSupport::TestCase
 
     assert 0 < subject.relative_demand_island(distance)
     assert subject.relative_demand_island(distance) < 100
+  end
+
+  test "isolated flat demand is 100" do
+    subject = leisure_subject
+    expected = 100
+    delta = 0.001
+
+    assert_in_delta(subject.relative_flat_demand_isolated, expected, delta)
   end
 end

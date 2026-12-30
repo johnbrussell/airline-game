@@ -28,6 +28,18 @@ class Calculation::DemandCurve
     ].min * 100
   end
 
+  def relative_flat_demand(distance)
+    if distance < short_threshold_distance
+      short(distance)
+    else
+      moderate
+    end
+  end
+
+  def relative_flat_demand_isolated
+    moderate
+  end
+
   private
 
     def long(distance)
