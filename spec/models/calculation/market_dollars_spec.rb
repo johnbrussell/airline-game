@@ -109,7 +109,7 @@ RSpec.describe Calculation::MarketDollars do
 
       subject = described_class.new(mainland_airport, date)
 
-      expect(subject.tourist).to eq 9000
+      expect(subject.tourist).to eq 7000
     end
 
     it "calculates islands correctly" do
@@ -117,7 +117,7 @@ RSpec.describe Calculation::MarketDollars do
 
       subject = described_class.new(island_airport, date)
 
-      expect(subject.tourist).to eq 13500
+      expect(subject.tourist).to eq 10500
     end
   end
 end

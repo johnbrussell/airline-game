@@ -38,6 +38,10 @@ class Calculation::ResidentDemand
       end
     end
 
+    def island_multipler
+      island_to_island? ? 2.0 : 1.0
+    end
+
     def language_multiplier
       same_language? ? 1 : 1/3.0
     end

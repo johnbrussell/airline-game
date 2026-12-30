@@ -236,6 +236,32 @@ RSpec.describe Calculation::TouristDemand do
       assert actual == expected
     end
 
+    it "demand is adjusted when the route is between two islands in the same country" do
+      Market.find_by!(name: "Pohnpei").update!(is_island: true)
+      Market.find_by!(name: "Yap").update!(is_island: true)
+
+      pohnpei = Market.find_by!(name: "Pohnpei")
+      yap = Market.find_by!(name: "Yap")
+
+      actual = Calculation::TouristDemand.new(pohnpei.airports.first, yap.airports.last, Date.today).demand
+      expected = yap.populations.first.population * 3.0
+
+      assert actual == expected
+    end
+
+    it "demand is adjusted when the route is between two islands in the same country group" do
+      Market.find_by!(name: "Pohnpei").update!(is_island: true)
+      Market.find_by!(name: "Yap").update!(is_island: true, country: "Yap Republic")
+
+      pohnpei = Market.find_by!(name: "Pohnpei")
+      yap = Market.find_by!(name: "Yap")
+
+      actual = Calculation::TouristDemand.new(pohnpei.airports.first, yap.airports.last, Date.today).demand
+      expected = yap.populations.first.population * 1.5 * 2 / 3
+
+      assert actual == expected
+    end
+
     it "uses the island demand curve when the origin is an island" do
       Market.find_by!(name: "Micronesia").update!(is_island: true)
 
@@ -246,7 +272,7 @@ RSpec.describe Calculation::TouristDemand do
 
       actual = subject.demand
 
-      assert actual > kosrae.populations.first.population
+      expect(actual).to eq kosrae.populations.first.population
     end
 
     it "uses the normal demand curve when the origin is an island and an island exception exists" do

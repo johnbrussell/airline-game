@@ -1,5 +1,4 @@
 class Calculation::GovernmentDemand
-  include Islandable
   include Populatable
 
   def demand
