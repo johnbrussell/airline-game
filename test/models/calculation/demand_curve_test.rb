@@ -202,6 +202,7 @@ class Calculation::DemandCurveTest < ActiveSupport::TestCase
   end
 
   test "demand is closer to zero for a short leisure trip than to 100 for a long leisure trip less than SHORT_THRESHOLD_DISTANCE" do
+    # In other words, test that short demand maxes out at 100 and that the demand increases faster as the distance grows
     distance_delta = Calculation::DemandCurve::SHORT_THRESHOLD_DISTANCES.fetch(:leisure) / 100
     short_subject = leisure_subject
     long_subject = leisure_subject
