@@ -217,6 +217,18 @@ RSpec.describe Calculation::GovernmentDemand do
       assert_in_epsilon actual, expected, 0.000001
     end
 
+    it "is increased when the destination is a national capital" do
+      Market.find_by!(name: "Kosrae").update!(is_national_capital: true, country: "Kosrae Republic", country_group: "Micronesia")
+
+      pohnpei = Market.find_by!(name: "Pohnpei")
+      kosrae = Market.find_by!(name: "Kosrae")
+
+      actual = Calculation::GovernmentDemand.new(pohnpei.airports.first, kosrae.airports.first, Date.today).demand
+      expected = 1000 / 100.0 * 20
+
+      assert_in_epsilon actual, expected, 0.000001
+    end
+
     it "does not change when the language is different at the destination" do
       Market.find_by!(name: "Kosrae").update!(language: "Kosraean")
 

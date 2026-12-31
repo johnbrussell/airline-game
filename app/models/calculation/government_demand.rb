@@ -5,7 +5,7 @@ class Calculation::GovernmentDemand
     if origin_market == destination_market || !origin_market.is_national_capital || between_rival_countries?
       0
     else
-      market_population / 100.0 * distance_demand * border_multiplier * language_multiplier * income_multiplier
+      market_population / 100.0 * distance_demand * border_multiplier * language_multiplier * income_multiplier * capital_multiplier
     end
   end
 
@@ -18,6 +18,14 @@ class Calculation::GovernmentDemand
         33/100.0
       else
         1/100.0
+      end
+    end
+
+    def capital_multiplier
+      if destination_market.is_national_capital
+        20
+      else
+        1
       end
     end
 
