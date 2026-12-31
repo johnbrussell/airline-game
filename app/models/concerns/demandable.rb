@@ -1,6 +1,8 @@
 module Demandable
   extend ActiveSupport::Concern
 
+  HIGH_INCOME_BASELINE = 70000.0
+
   def initialize(origin, destination, current_date, opts = {})
     @origin = origin
     @destination = destination
@@ -61,6 +63,10 @@ module Demandable
 
     def relative_income
       destination_market.income / origin_market.income.to_f
+    end
+
+    def richness
+      [origin_market.income / HIGH_INCOME_BASELINE, 1].min
     end
 
     def same_country_group?

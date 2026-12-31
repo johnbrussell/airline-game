@@ -193,14 +193,14 @@ RSpec.describe Calculation::GovernmentDemand do
       assert_in_epsilon actual, expected, 0.000001
     end
 
-    it "is reduced by a factor of 100/33rds when the destination is international but in the same country group" do
+    it "is reduced by a factor of 33 when the destination is international but in the same country group" do
       Market.find_by!(name: "Kosrae").update!(country: "Kosrae Republic")
 
       pohnpei = Market.find_by!(name: "Pohnpei")
       kosrae = Market.find_by!(name: "Kosrae")
 
       actual = Calculation::GovernmentDemand.new(pohnpei.airports.first, kosrae.airports.first, Date.today).demand
-      expected = Calculation::DemandCurve.new(:business).relative_flat_demand_isolated(Calculation::Distance.between_airports(pohnpei.airports.first, kosrae.airports.first)) / 100.0 * 33 * kosrae.populations.first.population / 100.0
+      expected = Calculation::DemandCurve.new(:business).relative_flat_demand_isolated(Calculation::Distance.between_airports(pohnpei.airports.first, kosrae.airports.first)) / 33.0 * kosrae.populations.first.population / 100.0
 
       assert_in_epsilon actual, expected, 0.000001
     end
@@ -213,6 +213,18 @@ RSpec.describe Calculation::GovernmentDemand do
 
       actual = Calculation::GovernmentDemand.new(pohnpei.airports.first, kosrae.airports.first, Date.today).demand
       expected = 1000 / 100.0
+
+      assert_in_epsilon actual, expected, 0.000001
+    end
+
+    it "is increased when the destination is a national capital" do
+      Market.find_by!(name: "Kosrae").update!(is_national_capital: true, country: "Kosrae Republic", country_group: "Micronesia")
+
+      pohnpei = Market.find_by!(name: "Pohnpei")
+      kosrae = Market.find_by!(name: "Kosrae")
+
+      actual = Calculation::GovernmentDemand.new(pohnpei.airports.first, kosrae.airports.first, Date.today).demand
+      expected = 1000 / 100.0 * 20
 
       assert_in_epsilon actual, expected, 0.000001
     end
@@ -249,9 +261,45 @@ RSpec.describe Calculation::GovernmentDemand do
       kosrae = Market.find_by!(name: "Kosrae")
 
       actual = Calculation::GovernmentDemand.new(pohnpei.airports.first, kosrae.airports.first, Date.today).demand
-      expected = Calculation::DemandCurve.new(:business).relative_flat_demand_isolated(Calculation::Distance.between_airports(pohnpei.airports.first, kosrae.airports.first)) / 100.0 * kosrae.populations.first.population * 33 / 100.0 / 4 / 2
+      expected = Calculation::DemandCurve.new(:business).relative_demand_declining_isolated(Calculation::Distance.between_airports(pohnpei.airports.first, kosrae.airports.first)) / 100.0 * kosrae.populations.first.population / 33 / 4 / 2
 
       assert_in_epsilon actual, expected, 0.000001
+    end
+
+    it "is reduced for longer distances when the origin country is poorer and the flight is international" do
+      Market.find_by!(name: "Pohnpei").update!(income: Calculation::GovernmentDemand::HIGH_INCOME_BASELINE)
+      Market.find_by!(name: "Kosrae").update!(country: "Kosrae Republic", income: 0.5 * Calculation::GovernmentDemand::HIGH_INCOME_BASELINE.to_f)
+      Airport.find_by!(iata: "KSA").update!(longitude: 143.743821741)  # Halves the demand due to distance
+
+      pohnpei = Market.find_by!(name: "Pohnpei")
+      kosrae = Market.find_by!(name: "Kosrae")
+
+      actual_equal = Calculation::GovernmentDemand.new(pohnpei.airports.first, kosrae.airports.first, Date.today).demand
+      expected_threshold_distance = Calculation::DemandCurve.new(:business).relative_demand_declining_isolated(Calculation::Distance.between_airports(pohnpei.airports.first, kosrae.airports.first)) / 100.0 * kosrae.populations.first.population / 33 / 4 / 2
+
+      assert_in_epsilon actual_equal, expected_threshold_distance, 0.000001
+
+      Market.find_by!(name: "Pohnpei").update!(income: Calculation::GovernmentDemand::HIGH_INCOME_BASELINE + 2)  # +2 because income is an int column
+      Market.find_by!(name: "Kosrae").update!(income: 0.5 * Calculation::GovernmentDemand::HIGH_INCOME_BASELINE.to_f + 1)
+
+      pohnpei = Market.find_by!(name: "Pohnpei")
+      kosrae = Market.find_by!(name: "Kosrae")
+
+      actual_greater = Calculation::GovernmentDemand.new(pohnpei.airports.first, kosrae.airports.first, Date.today).demand
+      expected_greater = Calculation::DemandCurve.new(:business).relative_demand_declining_isolated(Calculation::Distance.between_airports(pohnpei.airports.first, kosrae.airports.first)) / 100.0 * kosrae.populations.first.population / 33 / 4 / 2
+
+      assert_in_epsilon actual_greater, expected_greater, 0.000001
+
+      Market.find_by!(name: "Pohnpei").update!(income: Calculation::GovernmentDemand::HIGH_INCOME_BASELINE - 2)
+      Market.find_by!(name: "Kosrae").update!(income: 0.5 * Calculation::GovernmentDemand::HIGH_INCOME_BASELINE.to_f - 1)
+
+      pohnpei = Market.find_by!(name: "Pohnpei")
+      kosrae = Market.find_by!(name: "Kosrae")
+
+      actual_less = Calculation::GovernmentDemand.new(pohnpei.airports.first, kosrae.airports.first, Date.today).demand
+      expected_less = Calculation::DemandCurve.new(:business).relative_demand_declining_isolated(Calculation::Distance.between_airports(pohnpei.airports.first, kosrae.airports.first)) / 100.0 * kosrae.populations.first.population / 33 / 4 / 2
+
+      expect(actual_less).to be < expected_less
     end
 
     it "uses the isolated demand curve when the origin is an island" do
