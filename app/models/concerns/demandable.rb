@@ -65,6 +65,10 @@ module Demandable
       destination_market.income / origin_market.income.to_f
     end
 
+    def richness
+      [origin_market.income / HIGH_INCOME_BASELINE, 1].min
+    end
+
     def same_country_group?
       origin_market.country_group == destination_market.country_group
     end
