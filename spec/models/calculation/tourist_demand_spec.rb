@@ -25,7 +25,7 @@ RSpec.describe Calculation::TouristDemand do
       is_island: false,
       country: "Micronesia",
       country_group: "United States",
-      income: Calculation::TouristDemand::TOURIST_INCOME_BASELINE,
+      income: Calculation::TouristDemand::HIGH_INCOME_BASELINE,
       airports: [airport_1],
       populations: [population_1],
       tourists: [tourists_1],
@@ -54,7 +54,7 @@ RSpec.describe Calculation::TouristDemand do
       is_island: false,
       country: "Micronesia",
       country_group: "United States",
-      income: Calculation::TouristDemand::TOURIST_INCOME_BASELINE,
+      income: Calculation::TouristDemand::HIGH_INCOME_BASELINE,
       airports: [airport_2],
       populations: [population_2],
       tourists: [tourists_2],
@@ -93,7 +93,7 @@ RSpec.describe Calculation::TouristDemand do
       is_island: false,
       country: "Micronesia",
       country_group: "United States",
-      income: Calculation::TouristDemand::TOURIST_INCOME_BASELINE,
+      income: Calculation::TouristDemand::HIGH_INCOME_BASELINE,
       airports: [airport_3a, airport_3b],
       populations: [population_3],
       tourists: [tourists_3],
@@ -122,7 +122,7 @@ RSpec.describe Calculation::TouristDemand do
       is_island: false,
       country: "Micronesia",
       country_group: "United States",
-      income: Calculation::TouristDemand::TOURIST_INCOME_BASELINE,
+      income: Calculation::TouristDemand::HIGH_INCOME_BASELINE,
       airports: [airport_4],
       populations: [population_4],
       tourists: [tourists_4],
@@ -213,7 +213,7 @@ RSpec.describe Calculation::TouristDemand do
     end
 
     it "demand is adjusted by an additional factor of the relative income of the destination to a baseline for a high income destination" do
-      Market.find_by!(name: "Yap").update!(income: Calculation::TouristDemand::TOURIST_INCOME_BASELINE * 2)
+      Market.find_by!(name: "Yap").update!(income: Calculation::TouristDemand::HIGH_INCOME_BASELINE * 2)
 
       pohnpei = Market.find_by!(name: "Pohnpei")
       yap = Market.find_by!(name: "Yap")
@@ -225,7 +225,7 @@ RSpec.describe Calculation::TouristDemand do
     end
 
     it "demand is adjusted by an additional factor of the relative income of the destination to a baseline for a low income destination" do
-      Market.find_by!(name: "Yap").update!(income: Calculation::TouristDemand::TOURIST_INCOME_BASELINE / 2.0)
+      Market.find_by!(name: "Yap").update!(income: Calculation::TouristDemand::HIGH_INCOME_BASELINE / 2.0)
 
       pohnpei = Market.find_by!(name: "Pohnpei")
       yap = Market.find_by!(name: "Yap")

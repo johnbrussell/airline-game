@@ -2,8 +2,6 @@ class Calculation::TouristDemand
   include Islandable
   include Populatable
 
-  TOURIST_INCOME_BASELINE = 70000.0
-
   def demand
     if origin_market == destination_market || between_rival_countries?
       0
@@ -37,7 +35,7 @@ class Calculation::TouristDemand
     end
 
     def income_multiplier
-      destination_market.income / TOURIST_INCOME_BASELINE
+      destination_market.income / HIGH_INCOME_BASELINE
     end
 
     def island_multiplier

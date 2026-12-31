@@ -1,6 +1,8 @@
 module Demandable
   extend ActiveSupport::Concern
 
+  HIGH_INCOME_BASELINE = 70000.0
+
   def initialize(origin, destination, current_date, opts = {})
     @origin = origin
     @destination = destination
