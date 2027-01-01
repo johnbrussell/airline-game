@@ -3,7 +3,9 @@ require "rails_helper"
 RSpec.describe Calculation::MarketDollars do
   date = Date.today
   island_airport = Airport.new(market: Market.new(is_island: true, income: 10000))
+  island_airport_territory = Airport.new(market: Market.new(is_island: true, income: 10000, territory_of: "Naoero"))
   mainland_airport = Airport.new(market: Market.new(is_island: false, income: 10000))
+  mainland_airport_territory = Airport.new(market: Market.new(is_island: false, income: 10000, territory_of: "Naoero"))
 
   let(:market_population_calculator) { instance_double(Calculation::MarketPopulation) }
   let(:market_population_calculator_large_island) { instance_double(Calculation::MarketPopulation) }
@@ -52,12 +54,28 @@ RSpec.describe Calculation::MarketDollars do
       expect(subject.government).to eq 6000
     end
 
+    it "calculates territories correctly" do
+      expect(Calculation::MarketPopulation).to receive(:new).with(mainland_airport_territory.market, date).and_return(market_population_calculator)
+
+      subject = described_class.new(mainland_airport_territory, date)
+
+      expect(subject.government).to eq 1500
+    end
+
     it "calculates islands correctly" do
       expect(Calculation::MarketPopulation).to receive(:new).with(island_airport.market, date).and_return(market_population_calculator)
 
       subject = described_class.new(island_airport, date)
 
       expect(subject.government).to eq 12000
+    end
+
+    it "calculates islands correctly for territories" do
+      expect(Calculation::MarketPopulation).to receive(:new).with(island_airport_territory.market, date).and_return(market_population_calculator)
+
+      subject = described_class.new(island_airport_territory, date)
+
+      expect(subject.government).to eq 3000
     end
   end
 

@@ -1,5 +1,6 @@
 class Calculation::MarketDollars
   DOLLARS_PER_GOVERNMENT_WORKER = 600
+  DOLLARS_PER_GOVERNMENT_WORKER_TERRITORY_MULTIPLIER = 0.25
   DOLLARS_PER_GOVERNMENT_WORKER_ISLAND = DOLLARS_PER_GOVERNMENT_WORKER * 2
   DOLLARS_PER_TOURIST = 350
   DOLLARS_PER_TOURIST_ISLAND = DOLLARS_PER_TOURIST * 1.5
@@ -42,11 +43,19 @@ class Calculation::MarketDollars
 
   private
 
+    def dollars_per_government_worker
+      market.is_territory? ? DOLLARS_PER_GOVERNMENT_WORKER * DOLLARS_PER_GOVERNMENT_WORKER_TERRITORY_MULTIPLIER : DOLLARS_PER_GOVERNMENT_WORKER
+    end
+
+    def dollars_per_government_worker_island
+      market.is_territory? ? DOLLARS_PER_GOVERNMENT_WORKER_ISLAND * DOLLARS_PER_GOVERNMENT_WORKER_TERRITORY_MULTIPLIER : DOLLARS_PER_GOVERNMENT_WORKER_ISLAND
+    end
+
     def government_dollars
       if @airport.is_on_island?
-        market_population.government * DOLLARS_PER_GOVERNMENT_WORKER_ISLAND
+        market_population.government * dollars_per_government_worker_island
       else
-        market_population.government * DOLLARS_PER_GOVERNMENT_WORKER
+        market_population.government * dollars_per_government_worker
       end
     end
 

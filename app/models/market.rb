@@ -14,6 +14,10 @@ class Market < ApplicationRecord
   has_many :tourists, class_name: "Tourists"
   has_many :airports
 
+  def is_territory?
+    territory_of.present?
+  end
+
   def isolation_demand(date)
     Calculation::MarketDollars.new(airports.first, date, self).island_component
   end
