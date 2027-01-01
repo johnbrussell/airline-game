@@ -27,7 +27,7 @@ module Demandable
     end
 
     def domestic?
-      origin_market.country == destination_market.country
+      (origin_market.territory_of || origin_market.country) == (destination_market.territory_of || destination_market.country)
     end
 
     def flight_distance
