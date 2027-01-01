@@ -84,10 +84,10 @@ class Calculation::ResidentDemand
     end
 
     def raw_demand_base(type)
-      market_population / 100.0 * demand_curve(type).relative_demand(flight_distance) * mainland_border_multiplier * language_multiplier * income_multiplier * distance_wealth_multiplier(type)
+      market_population / 100.0 * demand_curve(type).relative_flat_demand(flight_distance) * mainland_border_multiplier * language_multiplier * income_multiplier * distance_wealth_multiplier(type)
     end
 
     def raw_demand_island(type)
-      market_population / 100.0 * demand_curve(type).relative_demand_island(flight_distance) * island_border_multiplier * language_multiplier * income_multiplier * island_multiplier * distance_wealth_multiplier(type)
+      market_population / 100.0 * demand_curve(type).relative_flat_demand_isolated(flight_distance) * island_border_multiplier * language_multiplier * income_multiplier * island_multiplier * distance_wealth_multiplier(type)
     end
 end
