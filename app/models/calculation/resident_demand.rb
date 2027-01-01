@@ -24,6 +24,21 @@ class Calculation::ResidentDemand
       end
     end
 
+    def distance_wealth_multiplier(type)
+      if domestic?
+        1
+      else
+        distance_wealth_multiplier_international(type)
+      end
+    end
+
+    def distance_wealth_multiplier_international(type)
+      [
+        demand_curve(type).relative_demand(Calculation::DemandCurve::LONG_THRESHOLD_DISTANCES.fetch(type) + [0, flight_distance - Calculation::DemandCurve::LONG_THRESHOLD_DISTANCES.fetch(type)].max / richness.to_f) / demand_curve(type).relative_demand(flight_distance),
+        1,
+      ].min
+    end
+
     def income_multiplier
       [1, relative_income].min
     end
@@ -38,7 +53,7 @@ class Calculation::ResidentDemand
       end
     end
 
-    def island_multipler
+    def island_multiplier
       island_to_island? ? 2.0 : 1.0
     end
 
@@ -69,10 +84,10 @@ class Calculation::ResidentDemand
     end
 
     def raw_demand_base(type)
-      market_population / 100.0 * demand_curve(type).relative_demand(flight_distance) * mainland_border_multiplier * language_multiplier * income_multiplier
+      market_population / 100.0 * demand_curve(type).relative_flat_demand(flight_distance) * mainland_border_multiplier * language_multiplier * income_multiplier * distance_wealth_multiplier(type)
     end
 
     def raw_demand_island(type)
-      market_population / 100.0 * demand_curve(type).relative_demand_island(flight_distance) * island_border_multiplier * language_multiplier * income_multiplier * island_multipler
+      market_population / 100.0 * demand_curve(type).relative_flat_demand_isolated(flight_distance) * island_border_multiplier * language_multiplier * income_multiplier * island_multiplier * distance_wealth_multiplier(type)
     end
 end

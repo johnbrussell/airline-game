@@ -28,9 +28,9 @@ class Calculation::TouristDemand
 
     def distance_demand
       if origin_market.is_island  && !island_exception_exists?
-        demand_curve.relative_demand_declining_isolated(flight_distance)
+        demand_curve.relative_flat_demand_isolated(flight_distance)
       else
-        demand_curve.relative_demand(flight_distance)
+        demand_curve.relative_flat_demand(flight_distance)
       end
     end
 
